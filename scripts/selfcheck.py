@@ -92,7 +92,9 @@ def main():
                 missing.append(m)
         tts = "absent"
         try:
-            __import__("chatterbox")
+            # the top-level package imports fine even when its TTS entry point is
+            # broken by a torchvision clash, so probe the module the voice stage uses
+            from chatterbox.tts import ChatterboxTTS  # noqa: F401
             tts = "ready"
         except Exception:
             pass
