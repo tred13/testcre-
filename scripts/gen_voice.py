@@ -99,14 +99,18 @@ def word_times(text, start, end):
 # ---------------------------------------------------------------------- synth
 
 def pick_device(requested):
-    if requested:
-        return requested
     try:
         import torch
 
-        return "cuda" if torch.cuda.is_available() else "cpu"
+        has_cuda = torch.cuda.is_available()
     except Exception:
-        return "cpu"
+        has_cuda = False
+    if requested:
+        if requested.startswith("cuda") and not has_cuda:
+            print("[voice] cuda was requested but this machine has no CUDA device; using cpu")
+            return "cpu"
+        return requested
+    return "cuda" if has_cuda else "cpu"
 
 
 def load_model(device):

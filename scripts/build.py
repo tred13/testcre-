@@ -44,6 +44,19 @@ def has_voice():
     return os.path.exists(os.path.join(ROOT, "public", "audio", "voice.wav"))
 
 
+def gpu_name():
+    """Name of the CUDA device, or "" when this machine has no usable GPU."""
+    smi = shutil.which("nvidia-smi")
+    if not smi:
+        return ""
+    try:
+        p = subprocess.run([smi, "--query-gpu=name", "--format=csv,noheader"],
+                           capture_output=True, text=True)
+        return p.stdout.strip().splitlines()[0] if p.returncode == 0 and p.stdout.strip() else ""
+    except Exception:
+        return ""
+
+
 def voice_matches_plan():
     """True when words.json was made from the narration in plan.json.
 
@@ -103,6 +116,18 @@ def main():
     py = sys.executable
     env = {"RENDER_QUALITY": args.quality}
 
+    # a GPU is 20-50x faster here; use it without being asked, and say so
+    gpu = gpu_name()
+    if gpu:
+        print(f"[build] GPU: {gpu} — hardware rasteriser (angle), full quality", flush=True)
+        if "RENDER_GL" not in os.environ:
+            os.environ["RENDER_GL"] = "angle"
+        if args.concurrency == "2" and "RENDER_CONCURRENCY" not in os.environ:
+            args.concurrency = "4"
+    else:
+        print("[build] no GPU — software rasteriser (swangle); use --quality fast", flush=True)
+        os.environ.setdefault("RENDER_GL", "swangle")
+
     # 1. voice ---------------------------------------------------------------
     if not args.skip_voice:
         ok = run([py, "scripts/gen_voice.py"], allow_fail=True)
@@ -145,7 +170,11 @@ def main():
         cmd += ["--scale", args.scale]
     if args.frames:
         cmd += ["--frames", args.frames]
-    run(cmd, env=env)
+    if not run(cmd, env=env, allow_fail=True) and os.environ.get("RENDER_GL") == "angle":
+        print("[build] angle could not drive the GPU — retrying with the software rasteriser\n"
+              "[build] (slower; expect minutes per shot, not seconds)", flush=True)
+        os.environ["RENDER_GL"] = "swangle"
+        run(cmd, env=env)
 
     # 5. mux ------------------------------------------------------------------
     mix = os.path.join(ROOT, "public", "audio", "mix.wav")
