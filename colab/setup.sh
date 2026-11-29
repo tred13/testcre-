@@ -31,6 +31,35 @@ python3 -m pip install -q numpy scipy
 if [ "$WITH_TTS" = "1" ]; then
   echo "== chatterbox tts (torch ~2.5 GB on first run) =="
   python3 -m pip install -q chatterbox-tts
+  # pip happily pairs a shiny torchvision with the torch Colab already has, and
+  # transformers then dies with "operator torchvision::nms does not exist".
+  # Put torchvision back on the release that matches the installed torch.
+  echo "== torchvision / torch compatibility =="
+  python3 - <<'PY'
+import subprocess, sys
+try:
+    import torch
+except Exception as e:
+    print(f"  torch missing: {e}"); sys.exit(0)
+want = "0.%d.0" % (int(torch.__version__.split("+")[0].split(".")[1]) + 15)
+try:
+    import torchvision
+    have = torchvision.__version__.split("+")[0]
+except Exception as e:
+    have = None
+    print(f"  torchvision unusable: {e}")
+if have != want:
+    print(f"  torch {torch.__version__} wants torchvision {want} (have {have}) -> reinstalling")
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--force-reinstall",
+                    "--no-deps", f"torchvision=={want}"], check=False)
+    try:
+        import torchvision
+        print(f"  torchvision {torchvision.__version__} ok")
+    except Exception as e:
+        print(f"  still broken: {e} (the film will fall back to the bundled voice.wav)")
+else:
+    print(f"  torchvision {have} matches torch {torch.__version__}")
+PY
 fi
 
 echo "== done =="

@@ -12,6 +12,7 @@ build.py — one command, whole film.
 Everything is idempotent: same plan.json + same seed = same film.
 """
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -23,7 +24,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
 
 
-def run(cmd, env=None):
+def run(cmd, env=None, allow_fail=False):
     print(f"\n$ {' '.join(cmd)}", flush=True)
     e = dict(os.environ)
     if env:
@@ -31,12 +32,37 @@ def run(cmd, env=None):
     t0 = time.time()
     p = subprocess.run(cmd, cwd=ROOT, env=e)
     if p.returncode != 0:
+        if allow_fail:
+            print(f"  failed ({p.returncode}), continuing", flush=True)
+            return False
         sys.exit(f"\n[build] step failed ({p.returncode}): {' '.join(cmd)}")
     print(f"  done in {time.time() - t0:.1f}s", flush=True)
+    return True
 
 
 def has_voice():
     return os.path.exists(os.path.join(ROOT, "public", "audio", "voice.wav"))
+
+
+def voice_matches_plan():
+    """True when words.json was made from the narration in plan.json.
+
+    The repo ships a rendered voice.wav for the example film; reusing it after the
+    script was rewritten would put old narration under new captions.
+    """
+    try:
+        with open(os.path.join(ROOT, "public", "audio", "words.json")) as f:
+            words = json.load(f)
+        with open(os.path.join(ROOT, "public", "plan.json")) as f:
+            plan = json.load(f)
+        lines = words["lines"]
+        order = sorted(lines, key=lambda k: int(k))
+        spoken = [" ".join(str(lines[k].get("text", "")).split()).lower() for k in order]
+        shots = plan if isinstance(plan, list) else plan.get("shots", [])
+        wanted = [" ".join(str(s.get("text", "")).split()).lower() for s in shots]
+        return spoken == wanted
+    except Exception:
+        return False
 
 
 def mux(video, audio, out, scale=1.0):
@@ -79,9 +105,24 @@ def main():
 
     # 1. voice ---------------------------------------------------------------
     if not args.skip_voice:
-        run([py, "scripts/gen_voice.py"])
+        ok = run([py, "scripts/gen_voice.py"], allow_fail=True)
+        if not ok:
+            if has_voice() and voice_matches_plan():
+                print("[build] TTS failed — the bundled voice.wav already narrates this exact\n"
+                      "[build] script, so the render continues. Fix `bash colab/setup.sh` if you\n"
+                      "[build] want new narration.", flush=True)
+            elif has_voice():
+                sys.exit("[build] TTS failed and the bundled voice.wav narrates a different\n"
+                         "[build] script, so it cannot be used. Run `bash colab/setup.sh` to fix\n"
+                         "[build] the install, or pass --skip-voice only if the timing is close.")
+            else:
+                sys.exit("[build] no voice.wav and TTS failed: run `bash colab/setup.sh`, "
+                         "or add your own audio/voice.wav")
     elif not has_voice():
         print("[build] --skip-voice but no voice.wav: the film will have no narration.")
+    elif not voice_matches_plan():
+        print("[build] --skip-voice: voice.wav narrates a different script; captions and\n"
+              "[build] narration will disagree.", flush=True)
 
     # 2. timing -> story IR ---------------------------------------------------
     run([node, "scripts/compile-plan.mjs"] + ([] if has_voice() else ["--estimate"]))

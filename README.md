@@ -78,6 +78,11 @@ Cameras: `low-push` `establish` `profile` `tele` `crane` `orbit` `topdown` `dutc
 (override in `plan.json → voice`). Each line is generated separately so the shot
 lengths are measured, not guessed: the film's timing comes from the narration.
 
+The repo ships `public/audio/voice.wav` + `words.json` for the example script, so a
+fresh clone renders with sound even before Chatterbox is installed. If the TTS step
+fails and the bundled narration matches `plan.json`, the build uses it and carries on;
+if the script changed, it stops rather than putting old narration under new captions.
+
 ## Performance
 
 | machine | 60 s film |
