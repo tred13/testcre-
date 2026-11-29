@@ -1,0 +1,1565 @@
+{
+  "version": 3,
+  "title": "Why Perfect Railroads Don't Work",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "totalFrames": 1500,
+  "durationSec": 50,
+  "shots": [
+    {
+      "id": 1,
+      "a": 0,
+      "b": 117,
+      "set": "rails",
+      "variant": 316,
+      "camera": "low-push",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.16,
+            0
+          ],
+          "face": 0,
+          "act": "walk",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust"
+      ],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "In eighteen ninety-three, one man laid the straightest track in the West.",
+      "heat": 0.9,
+      "zone": 0
+    },
+    {
+      "id": 2,
+      "a": 117,
+      "b": 209,
+      "set": "rails",
+      "variant": 875,
+      "camera": "establish",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.16,
+            0
+          ],
+          "face": 0,
+          "act": "point",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust"
+      ],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "Forty miles of rail, and not one single curve.",
+      "heat": 0.458,
+      "zone": 0
+    },
+    {
+      "id": 3,
+      "a": 209,
+      "b": 309,
+      "set": "canyon",
+      "variant": 540,
+      "camera": "crane",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.18,
+            0
+          ],
+          "face": 0,
+          "act": "stand",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "It crossed a canyon so deep the river below looked like a thread.",
+      "heat": 0.497,
+      "zone": 1
+    },
+    {
+      "id": 4,
+      "a": 309,
+      "b": 403,
+      "set": "tunnel",
+      "variant": 762,
+      "camera": "profile",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        -1.2,
+        0,
+        0.4
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            -1.2,
+            0.16,
+            0.4
+          ],
+          "face": 0.42,
+          "act": "stand",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "steam"
+      ],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "They bored through the mountain with dynamite and stubbornness.",
+      "heat": 0.535,
+      "zone": 2
+    },
+    {
+      "id": 5,
+      "a": 403,
+      "b": 496,
+      "set": "station",
+      "variant": 810,
+      "camera": "low-push",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "officer",
+          "pos": [
+            0,
+            0.44,
+            0
+          ],
+          "face": 0,
+          "act": "stand",
+          "expr": "stern",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust",
+        "steam"
+      ],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "The company promised the line would cut three days off any journey.",
+      "heat": 0.574,
+      "zone": 3
+    },
+    {
+      "id": 6,
+      "a": 496,
+      "b": 620,
+      "set": "office",
+      "variant": 338,
+      "camera": "closeup",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "boss",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "face": 0,
+          "act": "read",
+          "expr": "smug",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "shafts"
+      ],
+      "light": {
+        "light": "interior",
+        "endLight": null
+      },
+      "caption": "The truth was simpler. Perfect lines only work when nothing ever changes.",
+      "heat": 0.612,
+      "zone": 4
+    },
+    {
+      "id": 7,
+      "a": 620,
+      "b": 707,
+      "set": "boardroom",
+      "variant": 511,
+      "camera": "orbit",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        -2.6,
+        0,
+        -9.2
+      ],
+      "cast": [
+        {
+          "id": "mayor",
+          "pos": [
+            -2.6,
+            0,
+            -9.2
+          ],
+          "face": 0.42,
+          "act": "point",
+          "expr": "grin",
+          "scale": 1,
+          "near": false
+        },
+        {
+          "id": "boss",
+          "pos": [
+            2.85,
+            0,
+            -9.549999999999999
+          ],
+          "face": -0.42,
+          "act": "hip",
+          "expr": "smug",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "shafts"
+      ],
+      "light": {
+        "light": "interior",
+        "endLight": null
+      },
+      "caption": "So the town signed. First line in gets it all.",
+      "heat": 0.651,
+      "zone": 5
+    },
+    {
+      "id": 8,
+      "a": 707,
+      "b": 820,
+      "set": "aerial",
+      "variant": 74,
+      "camera": "topdown",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "officer",
+          "pos": [
+            0,
+            0.1,
+            0
+          ],
+          "face": 0,
+          "act": "stand",
+          "expr": "stern",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "But a railroad is not a line on a map. It is a weather system.",
+      "heat": 0.689,
+      "zone": 6
+    },
+    {
+      "id": 9,
+      "a": 820,
+      "b": 926,
+      "set": "rails",
+      "variant": 552,
+      "camera": "tele",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.16,
+            0
+          ],
+          "face": 0,
+          "act": "think",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust"
+      ],
+      "light": {
+        "light": "golden",
+        "endLight": null
+      },
+      "caption": "In summer the steel grew four inches longer than the surveyor measured.",
+      "heat": 0.837,
+      "zone": 7
+    },
+    {
+      "id": 10,
+      "a": 926,
+      "b": 1022,
+      "set": "desert",
+      "variant": 229,
+      "camera": "dutch",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.02,
+            0
+          ],
+          "face": 0,
+          "act": "slump",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust"
+      ],
+      "light": {
+        "light": "golden",
+        "endLight": null
+      },
+      "caption": "In winter it shrank, and every joint opened a finger's width.",
+      "heat": 0.766,
+      "zone": 8
+    },
+    {
+      "id": 11,
+      "a": 1022,
+      "b": 1138,
+      "set": "canyon",
+      "variant": 70,
+      "camera": "whip",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        1.35,
+        0,
+        0.5
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            1.35,
+            0.18,
+            0.5
+          ],
+          "face": -0.42,
+          "act": "run",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [],
+      "light": {
+        "light": "day",
+        "endLight": null
+      },
+      "caption": "The first train took the curve at twenty miles an hour, which was the problem.",
+      "heat": 0.925,
+      "zone": 1
+    },
+    {
+      "id": 12,
+      "a": 1138,
+      "b": 1238,
+      "set": "street",
+      "variant": 592,
+      "camera": "establish",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "mayor",
+          "pos": [
+            0,
+            0.3,
+            0
+          ],
+          "face": 0,
+          "act": "raise",
+          "expr": "grin",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust",
+        "burst"
+      ],
+      "light": {
+        "light": "golden",
+        "endLight": null
+      },
+      "caption": "The town rebuilt it. Straighter. Stronger. Worse.",
+      "heat": 0.843,
+      "zone": 9
+    },
+    {
+      "id": 13,
+      "a": 1238,
+      "b": 1349,
+      "set": "office",
+      "variant": 211,
+      "camera": "low-push",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "boss",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "face": 0,
+          "act": "shrug",
+          "expr": "smug",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "shafts"
+      ],
+      "light": {
+        "light": "interior",
+        "endLight": null
+      },
+      "caption": "Every perfect thing is a bet that the world will hold still.",
+      "heat": 0.882,
+      "zone": 4
+    },
+    {
+      "id": 14,
+      "a": 1349,
+      "b": 1500,
+      "set": "rails",
+      "variant": 424,
+      "camera": "crane",
+      "lens": 0,
+      "roll": 0,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "pos": [
+            0,
+            0.16,
+            0
+          ],
+          "face": 0,
+          "act": "stand",
+          "expr": "neutral",
+          "scale": 1,
+          "near": false
+        }
+      ],
+      "fx": [
+        "dust"
+      ],
+      "light": {
+        "light": "golden",
+        "endLight": null
+      },
+      "caption": "The world never does. So engineers stopped chasing perfect, and started chasing flexible.",
+      "heat": 0.92,
+      "zone": 7
+    }
+  ],
+  "captions": [
+    {
+      "line": "1",
+      "words": [
+        {
+          "w": "In",
+          "s": 0.35,
+          "e": 0.5331
+        },
+        {
+          "w": "eighteen",
+          "s": 0.5331,
+          "e": 0.8994
+        },
+        {
+          "w": "ninety-three,",
+          "s": 0.8994,
+          "e": 1.6136
+        },
+        {
+          "w": "one",
+          "s": 1.6136,
+          "e": 1.7967
+        },
+        {
+          "w": "man",
+          "s": 1.7967,
+          "e": 1.9798
+        },
+        {
+          "w": "laid",
+          "s": 1.9798,
+          "e": 2.163
+        },
+        {
+          "w": "the",
+          "s": 2.163,
+          "e": 2.3461
+        },
+        {
+          "w": "straightest",
+          "s": 2.3461,
+          "e": 2.7123
+        },
+        {
+          "w": "track",
+          "s": 2.7123,
+          "e": 2.8955
+        },
+        {
+          "w": "in",
+          "s": 2.8955,
+          "e": 3.0786
+        },
+        {
+          "w": "the",
+          "s": 3.0786,
+          "e": 3.2617
+        },
+        {
+          "w": "West.",
+          "s": 3.2617,
+          "e": 3.7012
+        }
+      ],
+      "a": 11,
+      "b": 114,
+      "text": "In eighteen ninety-three, one man laid the straightest track in the West."
+    },
+    {
+      "line": "2",
+      "words": [
+        {
+          "w": "Forty",
+          "s": 3.8212,
+          "e": 4.1992
+        },
+        {
+          "w": "miles",
+          "s": 4.1992,
+          "e": 4.5771
+        },
+        {
+          "w": "of",
+          "s": 4.5771,
+          "e": 4.7661
+        },
+        {
+          "w": "rail,",
+          "s": 4.7661,
+          "e": 5.1251
+        },
+        {
+          "w": "and",
+          "s": 5.1251,
+          "e": 5.3141
+        },
+        {
+          "w": "not",
+          "s": 5.3141,
+          "e": 5.5031
+        },
+        {
+          "w": "one",
+          "s": 5.5031,
+          "e": 5.6921
+        },
+        {
+          "w": "single",
+          "s": 5.6921,
+          "e": 5.881
+        },
+        {
+          "w": "curve.",
+          "s": 5.881,
+          "e": 6.3346
+        }
+      ],
+      "a": 115,
+      "b": 193,
+      "text": "Forty miles of rail, and not one single curve."
+    },
+    {
+      "line": "3",
+      "words": [
+        {
+          "w": "It",
+          "s": 6.4546,
+          "e": 6.5989
+        },
+        {
+          "w": "crossed",
+          "s": 6.5989,
+          "e": 6.8875
+        },
+        {
+          "w": "a",
+          "s": 6.8875,
+          "e": 7.0317
+        },
+        {
+          "w": "canyon",
+          "s": 7.0317,
+          "e": 7.3203
+        },
+        {
+          "w": "so",
+          "s": 7.3203,
+          "e": 7.4646
+        },
+        {
+          "w": "deep",
+          "s": 7.4646,
+          "e": 7.6089
+        },
+        {
+          "w": "the",
+          "s": 7.6089,
+          "e": 7.7532
+        },
+        {
+          "w": "river",
+          "s": 7.7532,
+          "e": 8.0418
+        },
+        {
+          "w": "below",
+          "s": 8.0418,
+          "e": 8.3304
+        },
+        {
+          "w": "looked",
+          "s": 8.3304,
+          "e": 8.619
+        },
+        {
+          "w": "like",
+          "s": 8.619,
+          "e": 8.7632
+        },
+        {
+          "w": "a",
+          "s": 8.7632,
+          "e": 8.9075
+        },
+        {
+          "w": "thread.",
+          "s": 8.9075,
+          "e": 9.2538
+        }
+      ],
+      "a": 194,
+      "b": 281,
+      "text": "It crossed a canyon so deep the river below looked like a thread."
+    },
+    {
+      "line": "4",
+      "words": [
+        {
+          "w": "They",
+          "s": 9.3738,
+          "e": 9.5305
+        },
+        {
+          "w": "bored",
+          "s": 9.5305,
+          "e": 9.8438
+        },
+        {
+          "w": "through",
+          "s": 9.8438,
+          "e": 10.0004
+        },
+        {
+          "w": "the",
+          "s": 10.0004,
+          "e": 10.157
+        },
+        {
+          "w": "mountain",
+          "s": 10.157,
+          "e": 10.4703
+        },
+        {
+          "w": "with",
+          "s": 10.4703,
+          "e": 10.627
+        },
+        {
+          "w": "dynamite",
+          "s": 10.627,
+          "e": 11.0969
+        },
+        {
+          "w": "and",
+          "s": 11.0969,
+          "e": 11.2535
+        },
+        {
+          "w": "stubbornness.",
+          "s": 11.2535,
+          "e": 11.9428
+        }
+      ],
+      "a": 281,
+      "b": 361,
+      "text": "They bored through the mountain with dynamite and stubbornness."
+    },
+    {
+      "line": "5",
+      "words": [
+        {
+          "w": "The",
+          "s": 12.0628,
+          "e": 12.1942
+        },
+        {
+          "w": "company",
+          "s": 12.1942,
+          "e": 12.5885
+        },
+        {
+          "w": "promised",
+          "s": 12.5885,
+          "e": 12.9828
+        },
+        {
+          "w": "the",
+          "s": 12.9828,
+          "e": 13.1142
+        },
+        {
+          "w": "line",
+          "s": 13.1142,
+          "e": 13.2456
+        },
+        {
+          "w": "would",
+          "s": 13.2456,
+          "e": 13.3771
+        },
+        {
+          "w": "cut",
+          "s": 13.3771,
+          "e": 13.5085
+        },
+        {
+          "w": "three",
+          "s": 13.5085,
+          "e": 13.6399
+        },
+        {
+          "w": "days",
+          "s": 13.6399,
+          "e": 13.7714
+        },
+        {
+          "w": "off",
+          "s": 13.7714,
+          "e": 13.9028
+        },
+        {
+          "w": "any",
+          "s": 13.9028,
+          "e": 14.1657
+        },
+        {
+          "w": "journey.",
+          "s": 14.1657,
+          "e": 14.6125
+        }
+      ],
+      "a": 362,
+      "b": 441,
+      "text": "The company promised the line would cut three days off any journey."
+    },
+    {
+      "line": "6",
+      "words": [
+        {
+          "w": "The",
+          "s": 14.7325,
+          "e": 14.8962
+        },
+        {
+          "w": "truth",
+          "s": 14.8962,
+          "e": 15.0599
+        },
+        {
+          "w": "was",
+          "s": 15.0599,
+          "e": 15.2236
+        },
+        {
+          "w": "simpler.",
+          "s": 15.2236,
+          "e": 15.7802
+        },
+        {
+          "w": "Perfect",
+          "s": 15.7802,
+          "e": 16.1076
+        },
+        {
+          "w": "lines",
+          "s": 16.1076,
+          "e": 16.435
+        },
+        {
+          "w": "only",
+          "s": 16.435,
+          "e": 16.7624
+        },
+        {
+          "w": "work",
+          "s": 16.7624,
+          "e": 16.9261
+        },
+        {
+          "w": "when",
+          "s": 16.9261,
+          "e": 17.0898
+        },
+        {
+          "w": "nothing",
+          "s": 17.0898,
+          "e": 17.4172
+        },
+        {
+          "w": "ever",
+          "s": 17.4172,
+          "e": 17.7446
+        },
+        {
+          "w": "changes.",
+          "s": 17.7446,
+          "e": 18.3011
+        }
+      ],
+      "a": 442,
+      "b": 552,
+      "text": "The truth was simpler. Perfect lines only work when nothing ever changes."
+    },
+    {
+      "line": "7",
+      "words": [
+        {
+          "w": "So",
+          "s": 18.4211,
+          "e": 18.5912
+        },
+        {
+          "w": "the",
+          "s": 18.5912,
+          "e": 18.7613
+        },
+        {
+          "w": "town",
+          "s": 18.7613,
+          "e": 18.9313
+        },
+        {
+          "w": "signed.",
+          "s": 18.9313,
+          "e": 19.5096
+        },
+        {
+          "w": "First",
+          "s": 19.5096,
+          "e": 19.6796
+        },
+        {
+          "w": "line",
+          "s": 19.6796,
+          "e": 19.8497
+        },
+        {
+          "w": "in",
+          "s": 19.8497,
+          "e": 20.0198
+        },
+        {
+          "w": "gets",
+          "s": 20.0198,
+          "e": 20.1898
+        },
+        {
+          "w": "it",
+          "s": 20.1898,
+          "e": 20.3599
+        },
+        {
+          "w": "all.",
+          "s": 20.3599,
+          "e": 20.7681
+        }
+      ],
+      "a": 553,
+      "b": 626,
+      "text": "So the town signed. First line in gets it all."
+    },
+    {
+      "line": "8",
+      "words": [
+        {
+          "w": "But",
+          "s": 20.8881,
+          "e": 21.0426
+        },
+        {
+          "w": "a",
+          "s": 21.0426,
+          "e": 21.1971
+        },
+        {
+          "w": "railroad",
+          "s": 21.1971,
+          "e": 21.5062
+        },
+        {
+          "w": "is",
+          "s": 21.5062,
+          "e": 21.6607
+        },
+        {
+          "w": "not",
+          "s": 21.6607,
+          "e": 21.8152
+        },
+        {
+          "w": "a",
+          "s": 21.8152,
+          "e": 21.9698
+        },
+        {
+          "w": "line",
+          "s": 21.9698,
+          "e": 22.1243
+        },
+        {
+          "w": "on",
+          "s": 22.1243,
+          "e": 22.2788
+        },
+        {
+          "w": "a",
+          "s": 22.2788,
+          "e": 22.4334
+        },
+        {
+          "w": "map.",
+          "s": 22.4334,
+          "e": 22.8042
+        },
+        {
+          "w": "It",
+          "s": 22.8042,
+          "e": 22.9588
+        },
+        {
+          "w": "is",
+          "s": 22.9588,
+          "e": 23.1133
+        },
+        {
+          "w": "a",
+          "s": 23.1133,
+          "e": 23.2678
+        },
+        {
+          "w": "weather",
+          "s": 23.2678,
+          "e": 23.5769
+        },
+        {
+          "w": "system.",
+          "s": 23.5769,
+          "e": 24.1023
+        }
+      ],
+      "a": 627,
+      "b": 726,
+      "text": "But a railroad is not a line on a map. It is a weather system."
+    },
+    {
+      "line": "9",
+      "words": [
+        {
+          "w": "In",
+          "s": 24.2223,
+          "e": 24.3767
+        },
+        {
+          "w": "summer",
+          "s": 24.3767,
+          "e": 24.6854
+        },
+        {
+          "w": "the",
+          "s": 24.6854,
+          "e": 24.8398
+        },
+        {
+          "w": "steel",
+          "s": 24.8398,
+          "e": 24.9942
+        },
+        {
+          "w": "grew",
+          "s": 24.9942,
+          "e": 25.1485
+        },
+        {
+          "w": "four",
+          "s": 25.1485,
+          "e": 25.3029
+        },
+        {
+          "w": "inches",
+          "s": 25.3029,
+          "e": 25.6117
+        },
+        {
+          "w": "longer",
+          "s": 25.6117,
+          "e": 25.9204
+        },
+        {
+          "w": "than",
+          "s": 25.9204,
+          "e": 26.0748
+        },
+        {
+          "w": "the",
+          "s": 26.0748,
+          "e": 26.2292
+        },
+        {
+          "w": "surveyor",
+          "s": 26.2292,
+          "e": 26.5379
+        },
+        {
+          "w": "measured.",
+          "s": 26.5379,
+          "e": 27.2172
+        }
+      ],
+      "a": 727,
+      "b": 820,
+      "text": "In summer the steel grew four inches longer than the surveyor measured."
+    },
+    {
+      "line": "10",
+      "words": [
+        {
+          "w": "In",
+          "s": 27.3372,
+          "e": 27.474
+        },
+        {
+          "w": "winter",
+          "s": 27.474,
+          "e": 27.7476
+        },
+        {
+          "w": "it",
+          "s": 27.7476,
+          "e": 27.8844
+        },
+        {
+          "w": "shrank,",
+          "s": 27.8844,
+          "e": 28.1444
+        },
+        {
+          "w": "and",
+          "s": 28.1444,
+          "e": 28.2812
+        },
+        {
+          "w": "every",
+          "s": 28.2812,
+          "e": 28.6917
+        },
+        {
+          "w": "joint",
+          "s": 28.6917,
+          "e": 28.8285
+        },
+        {
+          "w": "opened",
+          "s": 28.8285,
+          "e": 29.2389
+        },
+        {
+          "w": "a",
+          "s": 29.2389,
+          "e": 29.3757
+        },
+        {
+          "w": "finger's",
+          "s": 29.3757,
+          "e": 29.6494
+        },
+        {
+          "w": "width.",
+          "s": 29.6494,
+          "e": 29.9777
+        }
+      ],
+      "a": 820,
+      "b": 902,
+      "text": "In winter it shrank, and every joint opened a finger's width."
+    },
+    {
+      "line": "11",
+      "words": [
+        {
+          "w": "The",
+          "s": 30.0977,
+          "e": 30.2607
+        },
+        {
+          "w": "first",
+          "s": 30.2607,
+          "e": 30.4236
+        },
+        {
+          "w": "train",
+          "s": 30.4236,
+          "e": 30.5866
+        },
+        {
+          "w": "took",
+          "s": 30.5866,
+          "e": 30.7496
+        },
+        {
+          "w": "the",
+          "s": 30.7496,
+          "e": 30.9126
+        },
+        {
+          "w": "curve",
+          "s": 30.9126,
+          "e": 31.0755
+        },
+        {
+          "w": "at",
+          "s": 31.0755,
+          "e": 31.2385
+        },
+        {
+          "w": "twenty",
+          "s": 31.2385,
+          "e": 31.5644
+        },
+        {
+          "w": "miles",
+          "s": 31.5644,
+          "e": 31.8904
+        },
+        {
+          "w": "an",
+          "s": 31.8904,
+          "e": 32.0533
+        },
+        {
+          "w": "hour,",
+          "s": 32.0533,
+          "e": 32.363
+        },
+        {
+          "w": "which",
+          "s": 32.363,
+          "e": 32.526
+        },
+        {
+          "w": "was",
+          "s": 32.526,
+          "e": 32.6889
+        },
+        {
+          "w": "the",
+          "s": 32.6889,
+          "e": 32.8519
+        },
+        {
+          "w": "problem.",
+          "s": 32.8519,
+          "e": 33.406
+        }
+      ],
+      "a": 903,
+      "b": 1005,
+      "text": "The first train took the curve at twenty miles an hour, which was the problem."
+    },
+    {
+      "line": "12",
+      "words": [
+        {
+          "w": "The",
+          "s": 33.526,
+          "e": 33.7047
+        },
+        {
+          "w": "town",
+          "s": 33.7047,
+          "e": 33.8833
+        },
+        {
+          "w": "rebuilt",
+          "s": 33.8833,
+          "e": 34.2406
+        },
+        {
+          "w": "it.",
+          "s": 34.2406,
+          "e": 34.6694
+        },
+        {
+          "w": "Straighter.",
+          "s": 34.6694,
+          "e": 35.2768
+        },
+        {
+          "w": "Stronger.",
+          "s": 35.2768,
+          "e": 35.8842
+        },
+        {
+          "w": "Worse.",
+          "s": 35.8842,
+          "e": 36.313
+        }
+      ],
+      "a": 1006,
+      "b": 1092,
+      "text": "The town rebuilt it. Straighter. Stronger. Worse."
+    },
+    {
+      "line": "13",
+      "words": [
+        {
+          "w": "Every",
+          "s": 36.433,
+          "e": 37.0075
+        },
+        {
+          "w": "perfect",
+          "s": 37.0075,
+          "e": 37.3905
+        },
+        {
+          "w": "thing",
+          "s": 37.3905,
+          "e": 37.582
+        },
+        {
+          "w": "is",
+          "s": 37.582,
+          "e": 37.7736
+        },
+        {
+          "w": "a",
+          "s": 37.7736,
+          "e": 37.9651
+        },
+        {
+          "w": "bet",
+          "s": 37.9651,
+          "e": 38.1566
+        },
+        {
+          "w": "that",
+          "s": 38.1566,
+          "e": 38.3481
+        },
+        {
+          "w": "the",
+          "s": 38.3481,
+          "e": 38.5396
+        },
+        {
+          "w": "world",
+          "s": 38.5396,
+          "e": 38.7311
+        },
+        {
+          "w": "will",
+          "s": 38.7311,
+          "e": 38.9226
+        },
+        {
+          "w": "hold",
+          "s": 38.9226,
+          "e": 39.1141
+        },
+        {
+          "w": "still.",
+          "s": 39.1141,
+          "e": 39.5738
+        }
+      ],
+      "a": 1093,
+      "b": 1190,
+      "text": "Every perfect thing is a bet that the world will hold still."
+    },
+    {
+      "line": "14",
+      "words": [
+        {
+          "w": "The",
+          "s": 39.6938,
+          "e": 39.8678
+        },
+        {
+          "w": "world",
+          "s": 39.8678,
+          "e": 40.0418
+        },
+        {
+          "w": "never",
+          "s": 40.0418,
+          "e": 40.3898
+        },
+        {
+          "w": "does.",
+          "s": 40.3898,
+          "e": 40.8073
+        },
+        {
+          "w": "So",
+          "s": 40.8073,
+          "e": 40.9813
+        },
+        {
+          "w": "engineers",
+          "s": 40.9813,
+          "e": 41.5033
+        },
+        {
+          "w": "stopped",
+          "s": 41.5033,
+          "e": 41.8513
+        },
+        {
+          "w": "chasing",
+          "s": 41.8513,
+          "e": 42.1993
+        },
+        {
+          "w": "perfect,",
+          "s": 42.1993,
+          "e": 42.7039
+        },
+        {
+          "w": "and",
+          "s": 42.7039,
+          "e": 42.8779
+        },
+        {
+          "w": "started",
+          "s": 42.8779,
+          "e": 43.2259
+        },
+        {
+          "w": "chasing",
+          "s": 43.2259,
+          "e": 43.5739
+        },
+        {
+          "w": "flexible.",
+          "s": 43.5739,
+          "e": 44.1655
+        }
+      ],
+      "a": 1191,
+      "b": 1328,
+      "text": "The world never does. So engineers stopped chasing perfect, and started chasing flexible."
+    }
+  ],
+  "zones": [
+    {
+      "name": "rails",
+      "variant": 316,
+      "light": "day"
+    },
+    {
+      "name": "canyon",
+      "variant": 540,
+      "light": "day"
+    },
+    {
+      "name": "tunnel",
+      "variant": 762,
+      "light": "day"
+    },
+    {
+      "name": "station",
+      "variant": 810,
+      "light": "day"
+    },
+    {
+      "name": "office",
+      "variant": 338,
+      "light": "interior"
+    },
+    {
+      "name": "boardroom",
+      "variant": 511,
+      "light": "interior"
+    },
+    {
+      "name": "aerial",
+      "variant": 74,
+      "light": "day"
+    },
+    {
+      "name": "rails",
+      "variant": 552,
+      "light": "golden"
+    },
+    {
+      "name": "desert",
+      "variant": 229,
+      "light": "golden"
+    },
+    {
+      "name": "street",
+      "variant": 592,
+      "light": "golden"
+    }
+  ],
+  "music": {
+    "mood": "curious",
+    "bpm": 112,
+    "key": "D"
+  },
+  "voice": {
+    "engine": "chatterbox",
+    "seed": 42
+  }
+}

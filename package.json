@@ -1,0 +1,40 @@
+{
+  "name": "testcr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Script-driven 9:16 animated explainer engine (3D worlds + 2D ink characters), rendered in Remotion/Three.js",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "check": "python3 scripts/selfcheck.py",
+    "compile": "node scripts/compile-plan.mjs",
+    "voice": "python3 scripts/gen_voice.py",
+    "audio": "python3 scripts/make_audio.py",
+    "build": "python3 scripts/build.py",
+    "draft": "python3 scripts/build.py --quality fast --scale 0.5 --skip-voice",
+    "still": "node scripts/render-stills.mjs",
+    "render": "node scripts/render-video.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "^3.0.4",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/captions": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/media": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "postprocessing": "^6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

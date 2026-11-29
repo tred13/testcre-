@@ -1,0 +1,107 @@
+{
+  "title": "Why Perfect Railroads Don't Work",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "look": { "time": "day", "palette": "canyon" },
+  "voice": { "engine": "chatterbox", "seed": 42, "exaggeration": 0.55, "cfg_weight": 0.5, "speed": 1.0 },
+  "music": { "mood": "curious", "bpm": 112, "key": "D" },
+  "characters": [
+    { "id": "hero", "outfit": "railman", "expr": "neutral" },
+    { "id": "boss", "outfit": "boss", "expr": "smug" },
+    { "id": "officer", "outfit": "officer", "expr": "stern" },
+    { "id": "mayor", "outfit": "mayor", "expr": "grin" }
+  ],
+  "shots": [
+    {
+      "set": "rails",
+      "camera": "low-push",
+      "act": "walk",
+      "cast": [{ "id": "hero", "at": "center", "act": "walk" }],
+      "text": "In eighteen ninety-three, one man laid the straightest track in the West."
+    },
+    {
+      "set": "rails",
+      "camera": "establish",
+      "cast": [{ "id": "hero", "at": "center", "act": "point" }],
+      "text": "Forty miles of rail, and not one single curve."
+    },
+    {
+      "set": "canyon",
+      "camera": "crane",
+      "cast": [{ "id": "hero", "at": "center", "act": "stand" }],
+      "text": "It crossed a canyon so deep the river below looked like a thread."
+    },
+    {
+      "set": "tunnel",
+      "camera": "profile",
+      "cast": [{ "id": "hero", "at": "left", "act": "stand" }],
+      "light": "day",
+      "text": "They bored through the mountain with dynamite and stubbornness."
+    },
+    {
+      "set": "station",
+      "camera": "low-push",
+      "cast": [{ "id": "officer", "at": "center", "act": "stand", "expr": "stern" }],
+      "text": "The company promised the line would cut three days off any journey."
+    },
+    {
+      "set": "office",
+      "camera": "closeup",
+      "cast": [{ "id": "boss", "at": "center", "act": "read" }],
+      "text": "The truth was simpler. Perfect lines only work when nothing ever changes."
+    },
+    {
+      "set": "boardroom",
+      "camera": "orbit",
+      "cast": [{ "id": "mayor", "at": "left", "act": "point" }, { "id": "boss", "at": "right", "act": "hip" }],
+      "text": "So the town signed. First line in gets it all."
+    },
+    {
+      "set": "aerial",
+      "camera": "topdown",
+      "cast": [{ "id": "officer", "at": "center", "act": "stand" }],
+      "text": "But a railroad is not a line on a map. It is a weather system."
+    },
+    {
+      "set": "rails",
+      "camera": "tele",
+      "cast": [{ "id": "hero", "at": "center", "act": "think" }],
+      "light": "golden",
+      "text": "In summer the steel grew four inches longer than the surveyor measured."
+    },
+    {
+      "set": "desert",
+      "camera": "dutch",
+      "cast": [{ "id": "hero", "at": "center", "act": "slump" }],
+      "light": "golden",
+      "text": "In winter it shrank, and every joint opened a finger's width."
+    },
+    {
+      "set": "canyon",
+      "camera": "whip",
+      "cast": [{ "id": "hero", "at": "right", "act": "run" }],
+      "text": "The first train took the curve at twenty miles an hour, which was the problem."
+    },
+    {
+      "set": "street",
+      "camera": "establish",
+      "cast": [{ "id": "mayor", "at": "center", "act": "raise" }],
+      "light": "golden",
+      "text": "The town rebuilt it. Straighter. Stronger. Worse."
+    },
+    {
+      "set": "office",
+      "camera": "low-push",
+      "cast": [{ "id": "boss", "at": "center", "act": "shrug" }],
+      "text": "Every perfect thing is a bet that the world will hold still."
+    },
+    {
+      "set": "rails",
+      "camera": "crane",
+      "cast": [{ "id": "hero", "at": "center", "act": "stand" }],
+      "light": "golden",
+      "text": "The world never does. So engineers stopped chasing perfect, and started chasing flexible."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "text": "This is what happens when a model writes the plan badly.",
+    "scene": "a dusty railroad track",
+    "angle": "zoom in slowly",
+    "characters": ["guy"],
+    "time": "sunset"
+  },
+  {
+    "text": "Unknown words, no cast, no camera, no light — and it still renders.",
+    "set": "BRIDGE over a gorge",
+    "camera": "bird eye",
+    "who": "stranger",
+    "fx": "lasers"
+  },
+  {
+    "text": "Missing title, missing characters, missing music.",
+    "location": "office desk",
+    "shot": "extreme close up",
+    "act": "reading the newspaper"
+  }
+]
