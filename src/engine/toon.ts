@@ -1236,6 +1236,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = Ah ? [rad(Ah), hxC, hcC + H2.b, cpx - 300, cpy - chin] : null;
   hatBehind(p, o, H2, hxC, hcC, light, thick, ow, false);
   const hp = blobPts(hxC, hcC, H2);
+  // cut-out thickness on the head as well: the dark copy sits behind the face,
+  // shifted away from the key light, so the skull gets an edge instead of reading
+  // as a white sticker. Same trick as the torso.
+  p.path(blobPts(hxC - Math.cos(light) * 0.045 * H2.a, hcC - Math.sin(light) * 0.025 * H2.b, H2), true);
+  p.g.fillStyle = mix(skin, INK, 0.42);
+  p.g.fill();
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "hair_part" && o.hat !== "bonnet" && o.hat !== "conductor";
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H2.a);
   if ((brim || o.hat === "hair" || o.hat === "hair_part") && !xray) {

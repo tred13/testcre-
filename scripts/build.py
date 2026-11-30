@@ -148,7 +148,7 @@ def main():
         # (Colab T4 included); angle is the older attempt. Both are probed on two
         # frames, because a refused context otherwise costs the whole render.
         chosen = ""
-        for gl in ("egl", "angle"):
+        for gl in ("vulkan", "egl", "angle"):
             print(f"[build] GPU: {gpu} — probing {gl} with two frames", flush=True)
             if probe_gl(node, gl):
                 chosen = gl
