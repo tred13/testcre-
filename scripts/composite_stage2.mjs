@@ -202,6 +202,9 @@ if (existsSync(path.resolve(audioFile))) {
     "192k",
     "-movflags",
     "+faststart",
+    // never cut the picture to a short audio track: pad the audio instead
+    "-af",
+    "apad",
     "-shortest",
     outAbs
   );

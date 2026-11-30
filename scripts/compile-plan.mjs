@@ -547,6 +547,21 @@ if (wordsDoc?.words?.length) {
 
 /* ------------------------------------------------------------------ story build */
 
+/* explicit length: "targetSec" in the plan holds the last shot open so the piece runs
+   at least that long. A one-line script is otherwise ~3 s and there is no way to watch
+   the walk or the camera move. */
+const targetSec = Number(plan.targetSec ?? 0);
+if (targetSec > 0 && shots.length) {
+  const want = Math.round(targetSec * fps);
+  const last = shots[shots.length - 1];
+  if (want > last.b) {
+    W(`targetSec ${targetSec}: last shot ${(last.b / fps).toFixed(2)}s -> ${(want / fps).toFixed(2)}s (held open)`);
+    last.b = want;
+  } else if (want < last.b) {
+    W(`targetSec ${targetSec} is shorter than the narration (${(last.b / fps).toFixed(1)}s) -> keeping ${(last.b / fps).toFixed(1)}s`);
+  }
+}
+
 const totalFrames = shots[shots.length - 1].b;
 const musicMood = String(plan.music?.mood ?? plan.mood ?? "curious").toLowerCase();
 const bpm = clamp(Number(plan.music?.bpm) || (musicMood.includes("tense") ? 128 : 112), 70, 160);

@@ -90,7 +90,10 @@ def mux(video, audio, out, scale=1.0):
             ff, "-y", "-hide_banner", "-loglevel", "error",
             "-i", video, "-i", audio,
             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-            "-shortest", "-movflags", "+faststart", out,
+            # pad short audio instead of cutting the picture: plain -shortest trimmed the
+            # whole video down to a partial voice over. With apad the audio never ends,
+            # so -shortest now stops at the picture instead.
+            "-af", "apad", "-shortest", "-movflags", "+faststart", out,
         ],
         cwd=ROOT,
         check=True,
