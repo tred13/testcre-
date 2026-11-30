@@ -92,7 +92,7 @@ export const ShortComposition: React.FC = () => {
       <ThreeCanvas
         width={width}
         height={height}
-        shadows
+        shadows="percentage"
         dpr={1}
         gl={{
           antialias: false,

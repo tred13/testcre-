@@ -195,7 +195,9 @@ export function stageCast(ctx: CastCtx) {
     const x = member.pos[0] + base.x + (moving ? 0 : 0) + (member.near ? 0 : 0);
     const z = member.pos[2] + base.z + enter;
     const y = member.pos[1] + base.y;
-    const bob = moving ? Math.abs(Math.sin((frame / (member.act === "run" ? 5.5 : 9.5)) * Math.PI)) * 0.045 : 0;
+    // No world-space bob: bodyFront/bodyBack already bob at 2.2-2.4% of the
+    // figure's height, locked to the leg phase. A second, faster bob here beat
+    // against it and read as a tremble instead of a step.
 
     const dist = cam.position.distanceTo(new THREE.Vector3(x, y + 1.0, z));
     const [cw, ch, k] = charCanvasSize(dist);
@@ -205,10 +207,17 @@ export function stageCast(ctx: CastCtx) {
     const arms = actArms(member.act, u, t);
     const expr = exprFor(member.act, member.expr);
     const hop = member.act === "cheer" || member.act === "raise" ? Math.max(0, Math.sin(u * Math.PI * 3)) * 0.05 : 0;
-    const phase = frame / (member.act === "run" ? 7 : 11);
+    // One stride per 20 frames = 10 frames per step (reference: 9-12) and 2.7
+    // steps a second. The old /11 doubled that and the body bounce hit 5.4 Hz,
+    // which is what looked like shivering.
+    const phase = frame / (member.act === "run" ? 12 : 20);
     const mouth: "auto" | undefined = speaking ? "auto" : undefined;
 
-    const key = `${member.id}|${member.act}|${expr}|${blink}|${mouth ? "talk" : "idle"}|${arms.armK?.toFixed(2) ?? ""}|${(u * 24) | 0}|${member.face.toFixed(2)}`;
+    // Animated on ones: a walking pose is redrawn every frame. Quantising it to
+    // 24 poses per shot held each drawing for ~5 frames while the body bobbed
+    // every frame, which strobed.
+    const pose = moving ? phase.toFixed(3) : String((u * 24) | 0);
+    const key = `${member.id}|${member.act}|${expr}|${blink}|${mouth ? "talk" : "idle"}|${arms.armK?.toFixed(2) ?? ""}|${pose}|${member.face.toFixed(2)}`;
     actor.r = pool.req(`cast_${key}`, cw, ch, k, (p) =>
       bodyFront(p, outfit, {
         mode: actMode(member.act),
@@ -228,7 +237,7 @@ export function stageCast(ctx: CastCtx) {
       })
     );
 
-    actor.mesh.position.set(x, y + bob, z);
+    actor.mesh.position.set(x, y, z);
     actor.mesh.scale.setScalar(member.scale);
     actor.mesh.rotation.set(0, 0, 0);
     actor.mesh.lookAt(cam.position.x, y + 1.0, cam.position.z);

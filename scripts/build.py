@@ -17,6 +17,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +99,27 @@ def mux(video, audio, out, scale=1.0):
     print(f"[build] {os.path.relpath(out, ROOT)}  ({size:.1f} MB)")
 
 
+def probe_gl(node):
+    """True when Chrome can drive the GPU WebGL context, judged on two frames."""
+    probe_out = os.path.join(tempfile.gettempdir(), "_glprobe.mp4")
+    e = dict(os.environ, RENDER_GL="angle", RENDER_QUALITY="fast")
+    try:
+        p = subprocess.run(
+            [node, "scripts/render-video.mjs", "--out", probe_out, "--frames", "0-1",
+             "--scale", "0.25", "--concurrency", "1"],
+            cwd=ROOT, env=e, capture_output=True, text=True, timeout=600,
+        )
+        ok = p.returncode == 0 and os.path.exists(probe_out)
+    except Exception:
+        ok = False
+    finally:
+        try:
+            os.remove(probe_out)
+        except OSError:
+            pass
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-voice", action="store_true")
@@ -116,17 +138,37 @@ def main():
     py = sys.executable
     env = {"RENDER_QUALITY": args.quality}
 
-    # a GPU is 20-50x faster here; use it without being asked, and say so
+    # a GPU can be much faster here, but only when Chrome can actually reach it:
+    # on a headless Colab T4 the WebGL context falls back to "Disabled" and the
+    # whole render aborts. Probe one frame first (seconds) before the long run.
+    cores = os.cpu_count() or 1
     gpu = gpu_name()
-    if gpu:
-        print(f"[build] GPU: {gpu} — hardware rasteriser (angle), full quality", flush=True)
-        if "RENDER_GL" not in os.environ:
+    if gpu and "RENDER_GL" not in os.environ:
+        print(f"[build] GPU: {gpu} — probing hardware rasteriser (angle) with one frame", flush=True)
+        if probe_gl(node):
             os.environ["RENDER_GL"] = "angle"
-        if args.concurrency == "2" and "RENDER_CONCURRENCY" not in os.environ:
-            args.concurrency = "4"
+            print("[build] angle works: rendering on the GPU", flush=True)
+        else:
+            os.environ["RENDER_GL"] = "swangle"
+            print(f"[build] Chrome cannot use {gpu} headless here (WebGL context refused);\n"
+                  "[build] rendering on the CPU with the software rasteriser. Use --quality fast\n"
+                  "[build] for drafts, and expect minutes per shot, not seconds.", flush=True)
+    elif gpu:
+        print(f"[build] GPU: {gpu} — RENDER_GL={os.environ['RENDER_GL']} from the environment", flush=True)
     else:
         print("[build] no GPU — software rasteriser (swangle); use --quality fast", flush=True)
         os.environ.setdefault("RENDER_GL", "swangle")
+
+    # Remotion aborts above the core count; never hand it more threads than we have.
+    want = max(1, int(args.concurrency))
+    if want > cores:
+        print(f"[build] concurrency {want} > {cores} cores: using {cores}", flush=True)
+        want = cores
+    # Software rasterising is already multi-threaded inside each tab; extra tabs
+    # on a CPU-only box just thrash (load 7 on 4 cores) and make every frame slower.
+    if os.environ.get("RENDER_GL") != "angle" and "--concurrency" not in sys.argv:
+        want = min(want, 2)
+    args.concurrency = str(want)
 
     # 1. voice ---------------------------------------------------------------
     if not args.skip_voice:

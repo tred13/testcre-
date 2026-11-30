@@ -1,5 +1,6 @@
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import os from "node:os";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
@@ -9,6 +10,7 @@ let compId = process.env.COMP_ID || "MainShort";
 let outFile = "out/video_raw.mp4";
 let scale = 1;
 let concurrency = 2;
+const cores = Math.max(1, os.cpus().length);
 let frameRange = null;
 
 for (let i = 0; i < args.length; i++) {
@@ -27,7 +29,14 @@ for (let i = 0; i < args.length; i++) {
 // Software rendering on a CPU-only box (Colab, small laptops) can take well over
 // the 30s default just to build a heavy set for the first frame, which aborts the
 // whole render. Give the page room and let slow machines raise it further.
-const timeoutInMilliseconds = Number(process.env.RENDER_TIMEOUT_MS) || 180000;
+const timeoutInMilliseconds = Number(process.env.RENDER_TIMEOUT_MS) || 300000;
+
+// Remotion refuses a concurrency above the core count and aborts the render.
+// Clamp it here so a GPU box with two cores (a free Colab T4) still renders.
+if (concurrency > cores) {
+  console.log(`[render] concurrency ${concurrency} > ${cores} cores: using ${cores}`);
+  concurrency = cores;
+}
 
 const outputLocation = path.resolve(outFile);
 mkdirSync(path.dirname(outputLocation), { recursive: true });
