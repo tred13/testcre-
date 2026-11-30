@@ -270,15 +270,18 @@ export const blobPts = (cx: number, cy: number, B: Blob, n = 72): P2[] => {
 
 export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
   a,
-  // reference medians from the analysed film (characters.md): H/W 0.93, crown
-  // 1.70, jaw 2.26, chin taper -0.125, one side 10% wider, 1% contour wobble.
-  b: a * (0.93 + 0.02 * (rnd(seed, 1) - 0.5)),
-  nTop: 1.70 + 0.08 * (rnd(seed, 2) - 0.5),
-  nBot: 2.26 + 0.08 * (rnd(seed, 3) - 0.5),
-  egg: -0.125,
-  asym: 0.10,
+  // Watching the film again (frame at 45 s, both leads fill the frame), the heads
+  // read as circles — as wide as they are tall, jaw as full as the crown — not the
+  // tall egg the older notes described. Thresholding the pixels gave 0.74-0.63 h/w
+  // only because the cap and the white shirt merge into the face, so this is set by
+  // eye to 1:1 with a small chin taper.
+  b: a * (0.99 + 0.015 * (rnd(seed, 1) - 0.5)),
+  nTop: 2.00 + 0.06 * (rnd(seed, 2) - 0.5),
+  nBot: 2.10 + 0.06 * (rnd(seed, 3) - 0.5),
+  egg: -0.05,
+  asym: 0.03,
   rot: rad(2.5 * (rnd(seed, 7) - 0.5)),
-  noise: 0.010,
+  noise: 0.006,
   seed,
 });
 
