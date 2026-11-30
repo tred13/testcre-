@@ -160,17 +160,17 @@ export class Pen {
     this.g.beginPath(); this.g.arc(x, y, r, 0, Math.PI * 2); this.g.fillStyle = fill; this.g.fill();
   }
   clip(pts: P2[], fn: () => void) { const g = this.g; g.save(); this.path(pts, true); g.clip(); fn(); g.restore(); }
-  shadedFill(pts: P2[], base: string, shadow: string, light: number, R: number, shift = 0.42, r0 = 0.35, r1 = 1.62) {
+  shadedFill(pts: P2[], base: string, shadow: string, light: number, R: number, shift = 0.42, r0 = 0.35, r1 = 1.42) {
     const g = this.g, n = pts.length;
     let cx = 0, cy = 0;
     for (const [x, y] of pts) { cx += x / n; cy += y / n; }
     const [gx, gy] = this.P(cx + Math.cos(light) * shift * R, cy + Math.sin(light) * shift * R);
     const hi = mix(base, WHITE, 0.45);
-    const mid = mix(base, shadow, 0.36);
+    const mid = mix(base, shadow, 0.42);
     const gr = g.createRadialGradient(gx, gy, r0 * 0.1 * R, gx, gy, r1 * R);
     gr.addColorStop(0, hi);
-    gr.addColorStop(0.58, base);
-    gr.addColorStop(0.84, mid);
+    gr.addColorStop(0.5, base);
+    gr.addColorStop(0.78, mid);
     gr.addColorStop(1, shadow);
     this.path(pts, true); g.fillStyle = gr; g.fill();
   }
@@ -300,7 +300,7 @@ type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "happyArc" | "dash" | "
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "teeth_grid" | "teeth_box" | "talk_a" | "lick" | "trollGrin" | "wide";
 
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
-  neutral: { eye: ["dot", "dot"], brow: [0, -0.5], mouth: "dash" },
+  neutral: { eye: ["lid", "lid"], brow: [1.6, -1.4], mouth: "dash" },
   stern: { eye: ["lid", "lid"], brow: [3.0, -2.0], mouth: "dash" },
   grin: { eye: ["dot", "dot"], brow: [-2.5, -2.5], mouth: "smileWide" },
   laugh: { eye: ["happyArc", "happyArc"], brow: [-3.5, -3.5], mouth: "laugh" },
@@ -707,14 +707,14 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.ell(bx, by, 0.44 * W, 0.048 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "bowler") {
     // signature tycoon dome: short round crown + tight curled brim
-    const yb = crown + 0.2 * HH, ht = 0.34 * HH, wb = 0.27 * W, wt = 0.24 * W;
+    const yb = crown + 0.2 * HH, ht = 0.30 * HH, wb = 0.40 * W, wt = 0.31 * W;
     const col = o.cap ?? "#2e2c36";
     const body = R([
       [cx - wb - 6 * u, yb + 2 * u],
-      [cx - wt - 10 * u, yb - ht * 0.55],
+      [cx - wt - 10 * u, yb - ht * 0.5],
       [cx - wt, yb - ht],
-      [cx - wt * 0.45, yb - ht * 1.18],
-      [cx + wt * 0.45, yb - ht * 1.18],
+      [cx - wt * 0.45, yb - ht * 1.07],
+      [cx + wt * 0.45, yb - ht * 1.07],
       [cx + wt, yb - ht],
       [cx + wt + 10 * u, yb - ht * 0.55],
       [cx + wb + 6 * u, yb + 2 * u],
@@ -725,7 +725,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.band(R([[cx - wb, yb - 0.02 * HH], [cx + wb, yb - 0.02 * HH]]), shade(col, 0.8), 0.09 * HH, 0.8 * u);
     });
     p.poly(body, null, ow);
-    p.ell(cx, yb + 2 * u, 0.34 * W, 0.045 * HH, shade(col, 0.72), ow, 0, 360, (a * 180) / Math.PI);
+    p.ell(cx, yb + 2 * u, 0.56 * W, 0.05 * HH, shade(col, 0.72), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "flatcap") {
     // soft striped workman's cap, worn flat over the brow with a small front peak
     const yb = crown + 0.2 * HH, ht = 0.3 * HH, wb = 0.28 * W, wt = 0.3 * W;
@@ -1275,7 +1275,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       cg.fill();
     }
   }
-  p.inkRing(hp, ow, thick, 0.34);
+  p.inkRing(hp, ow * 1.6, thick, 0.45);
   hatOn(p, o, hp, H2, hxC, hcC, light, seed, facing, false, xray);
   if (xray) {
     p.ell(hxC, hcC - 25 * u, 24 * u, 13 * u, "#f7a4ba", 2.6 * u);
@@ -1395,7 +1395,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
-  p.inkRing(hp, ow, thick);
+  p.inkRing(hp, ow * 1.6, thick, 0.45);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", mouthOpen);
