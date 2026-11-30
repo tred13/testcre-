@@ -1063,6 +1063,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.inkRing(sp, ow * 0.9, thick);
     }
   } else {
+    // Cut-out thickness: a dark copy of the torso shifted away from the key light
+    // peeks out along the shadow side. The film's figures are flat cards but they
+    // read solid because of this edge, so the silhouette is not a sticker.
+    const ox = -Math.cos(light) * 0.09 * T.a, oy = -Math.sin(light) * 0.05 * T.b;
+    p.path(blobPts(tcx + ox, tcy + oy, T), true);
+    p.g.fillStyle = mix(jacketCol, INK, 0.5);
+    p.g.fill();
     p.gradFill(tp, jacketCol, mul(jacketCol, SH_CLOTH), light);
     p.clip(tp, () => {
       const pFrac = o.pantsTop ?? (o.tie ? 0.22 : 0.18);

@@ -254,13 +254,13 @@ export function stageCast(ctx: CastCtx) {
       blob.mesh.visible = true;
     }
     // sun shadow tail keeps them planted on the ground plane
-    if ((light === "day" || light === "golden") && fIdx < fxs.length) {
+    if (fIdx < fxs.length) {
       const tail = fxs[fIdx++];
       tail.r = drawSunShadowTail(pool, blobHex);
       const dir = light === "golden" ? -0.85 : -0.52;
       tail.mesh.position.set(x + dir * 0.5, y + gy - 0.005, z - 0.44 * member.scale);
       tail.mesh.rotation.set(-Math.PI / 2, 0, light === "golden" ? -1.15 : -0.78);
-      tail.mesh.scale.set(1.05 * member.scale, 2.15 * member.scale, 1);
+      tail.mesh.scale.set(1.2 * member.scale, 2.4 * member.scale, 1);
       tail.mesh.visible = true;
     }
     // payoff burst
