@@ -34,7 +34,9 @@ python scripts/build.py --stills 30,480     # two frames, no render
 
 Open `colab/testcr_render.ipynb`, pick a GPU runtime, run the cells. It clones the
 repo, installs, writes your `plan.json`, renders and offers the MP4 for download.
-`bash colab/setup.sh` is the same setup for any fresh Linux box.
+The GPU is used by the voice stage; whether Chrome can also render the picture on
+it is probed per machine and reported, and it usually cannot on Colab — see the
+notebook's first cell. `bash colab/setup.sh` is the same setup for any fresh Linux box.
 
 ## What a script looks like
 

@@ -270,13 +270,15 @@ export const blobPts = (cx: number, cy: number, B: Blob, n = 72): P2[] => {
 
 export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
   a,
-  b: a * (0.94 + 0.03 * (rnd(seed, 1) - 0.5)),
-  nTop: 1.78 + 0.10 * (rnd(seed, 2) - 0.5),
-  nBot: 2.24 + 0.10 * (rnd(seed, 3) - 0.5),
-  egg: -0.09,
-  asym: 0.065 * (facing || 0),
+  // reference medians from the analysed film (characters.md): H/W 0.93, crown
+  // 1.70, jaw 2.26, chin taper -0.125, one side 10% wider, 1% contour wobble.
+  b: a * (0.93 + 0.02 * (rnd(seed, 1) - 0.5)),
+  nTop: 1.70 + 0.08 * (rnd(seed, 2) - 0.5),
+  nBot: 2.26 + 0.08 * (rnd(seed, 3) - 0.5),
+  egg: -0.125,
+  asym: 0.10,
   rot: rad(2.5 * (rnd(seed, 7) - 0.5)),
-  noise: 0.004,
+  noise: 0.010,
   seed,
 });
 
@@ -1234,8 +1236,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const [gx0, gy0] = p.P(hxC, y0);
       const [gx1, gy1] = p.P(hxC, y1);
       const fg = g.createLinearGradient(gx0, gy0, gx1, gy1);
-      fg.addColorStop(0, "rgba(26,20,34,0.22)");
-      fg.addColorStop(0.55, "rgba(26,20,34,0.10)");
+      fg.addColorStop(0, "rgba(26,20,34,0.30)");
+      fg.addColorStop(0.55, "rgba(26,20,34,0.14)");
       fg.addColorStop(1, "rgba(26,20,34,0)");
       p.path([[hxC - H2.a * 1.1, y0], [hxC + H2.a * 1.1, y0], [hxC + H2.a * 1.1, y1], [hxC - H2.a * 1.1, y1]], true);
       g.fillStyle = fg;
@@ -1538,7 +1540,7 @@ export const fxBlob = (p: Pen, col: string) => {
   const g = p.g;
   g.fillStyle = WHITE; g.fillRect(0, 0, 128, 128);
   const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  const dark = mix(col, "#000000", 0.42);
+  const dark = mix(col, "#000000", 0.52);
   for (const [r, k] of [[0, 0], [0.42, 0], [0.6, 0.16], [0.74, 0.42], [0.86, 0.72], [0.95, 0.92], [1, 1]] as const) gr.addColorStop(r, mix(dark, WHITE, k));
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 };

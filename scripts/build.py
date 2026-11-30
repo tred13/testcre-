@@ -99,10 +99,10 @@ def mux(video, audio, out, scale=1.0):
     print(f"[build] {os.path.relpath(out, ROOT)}  ({size:.1f} MB)")
 
 
-def probe_gl(node):
-    """True when Chrome can drive the GPU WebGL context, judged on two frames."""
+def probe_gl(node, gl):
+    """True when Chrome can drive that WebGL renderer, judged on two frames."""
     probe_out = os.path.join(tempfile.gettempdir(), "_glprobe.mp4")
-    e = dict(os.environ, RENDER_GL="angle", RENDER_QUALITY="fast")
+    e = dict(os.environ, RENDER_GL=gl, RENDER_QUALITY="fast")
     try:
         p = subprocess.run(
             [node, "scripts/render-video.mjs", "--out", probe_out, "--frames", "0-1",
@@ -144,15 +144,23 @@ def main():
     cores = os.cpu_count() or 1
     gpu = gpu_name()
     if gpu and "RENDER_GL" not in os.environ:
-        print(f"[build] GPU: {gpu} — probing hardware rasteriser (angle) with one frame", flush=True)
-        if probe_gl(node):
-            os.environ["RENDER_GL"] = "angle"
-            print("[build] angle works: rendering on the GPU", flush=True)
+        # egl is the one path that reaches a real GPU in headless Chrome on Linux
+        # (Colab T4 included); angle is the older attempt. Both are probed on two
+        # frames, because a refused context otherwise costs the whole render.
+        chosen = ""
+        for gl in ("egl", "angle"):
+            print(f"[build] GPU: {gpu} — probing {gl} with two frames", flush=True)
+            if probe_gl(node, gl):
+                chosen = gl
+                break
+        if chosen:
+            os.environ["RENDER_GL"] = chosen
+            print(f"[build] {chosen} works: rendering on the GPU", flush=True)
         else:
             os.environ["RENDER_GL"] = "swangle"
-            print(f"[build] Chrome cannot use {gpu} headless here (WebGL context refused);\n"
-                  "[build] rendering on the CPU with the software rasteriser. Use --quality fast\n"
-                  "[build] for drafts, and expect minutes per shot, not seconds.", flush=True)
+            print(f"[build] Chrome cannot open a GPU WebGL context with {gpu} here;\n"
+                  "[build] the picture runs on the CPU with the software rasteriser (the voice stage\n"
+                  "[build] still uses the GPU). Expect minutes per shot, not seconds.", flush=True)
     elif gpu:
         print(f"[build] GPU: {gpu} — RENDER_GL={os.environ['RENDER_GL']} from the environment", flush=True)
     else:
@@ -212,9 +220,9 @@ def main():
         cmd += ["--scale", args.scale]
     if args.frames:
         cmd += ["--frames", args.frames]
-    if not run(cmd, env=env, allow_fail=True) and os.environ.get("RENDER_GL") == "angle":
-        print("[build] angle could not drive the GPU — retrying with the software rasteriser\n"
-              "[build] (slower; expect minutes per shot, not seconds)", flush=True)
+    if not run(cmd, env=env, allow_fail=True) and os.environ.get("RENDER_GL") in ("egl", "angle"):
+        print(f"[build] {os.environ['RENDER_GL']} could not drive the GPU — retrying with the\n"
+              "[build] software rasteriser (slower; expect minutes per shot, not seconds)", flush=True)
         os.environ["RENDER_GL"] = "swangle"
         run(cmd, env=env)
 
