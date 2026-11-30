@@ -110,12 +110,12 @@ export const water = () => ctex("water", 512, 512, (g, r) => {
 export const bed = () => ctex("bed", 512, 512, (g, r) => {
   g.fillStyle = "#3a2a26"; g.fillRect(0, 0, 512, 512);
   const cols = ["#c8783f", "#e0954f", "#a8552f", "#8a8f9c", "#c9b48d", "#6f5a52", "#d9a066", "#9c5a45"];
-  g.lineWidth = 2;
-  for (let i = 0; i < 900; i++) {
-    const x = r() * 512, y = r() * 512, rx = 5 + r() * 11, ry = 4 + r() * 8, a = r() * 3;
+  g.lineWidth = 3.5;
+  for (let i = 0; i < 230; i++) {
+    const x = r() * 512, y = r() * 512, rx = 13 + r() * 18, ry = 10 + r() * 14, a = r() * 3;
     g.fillStyle = pick(r, cols);
     g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill();
-    g.strokeStyle = "rgba(32,20,20,.65)"; g.stroke();
+    g.strokeStyle = "rgba(26,14,14,.85)"; g.stroke();
     g.fillStyle = "rgba(255,242,220,.28)";
     g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.35, rx * 0.45, ry * 0.35, a, 0, 7); g.fill();
   }

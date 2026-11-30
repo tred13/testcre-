@@ -39,7 +39,7 @@ const railTex = () =>
 const MATS = {
   rail: () => lam("railMat", () => ({ map: rep(railTex(), 1, 8), color: "#e4e8ee" })),
   sleeper: () => lam("sleeper", () => ({ map: rep(planks(), 1, 1), color: "#6b452a" })),
-  ballast: () => lam("ballast", () => ({ map: rep(bed(), 1, 1.5), color: "#e0c9a2" })),
+  ballast: () => lam("ballast", () => ({ map: rep(bed(), 1, 1), color: "#f6e0bb" })),
   cliffWarm: () => lam("cliffWarm", () => ({ map: rep(slateRockHD("#c2794f", "#8a4526"), 5, 1.6), color: "#d99a6e" })),
   cliffWarm2: () => lam("cliffWarm2", () => ({ map: rep(slateRockHD("#a95c38", "#6d3418"), 6, 2), color: "#bd7f59" })),
   cliffWarm3: () => lam("cliffWarm3", () => ({ map: rep(slateRockHD("#d89a६6".replace("६","6"), "#9c5a30"), 2, 2), color: "#f2c39a" })),
@@ -146,7 +146,9 @@ const telegraph = (b: Batch, x: number, z: number, h = 6.2) => {
 const track = (b: Batch, z0: number, z1: number, opts: { ballastW?: number; gauge?: number; sleeper?: boolean } = {}) => {
   const bw = opts.ballastW ?? 2.6;
   const gauge = opts.gauge ?? 0.72; // half-gauge in metres (1.44 m track)
-  b.add(quad(V(-bw, 0.02, z0), V(-bw, 0.02, z1), V(bw, 0.02, z1), V(bw, 0.02, z0), 2, (z1 - z0) / 3), MATS.ballast());
+  // the bed sits just under the sleeper tops and tiles once per ~2 m, so a stone is
+  // a few centimetres on the ground instead of texture noise
+  b.add(quad(V(-bw, 0.12, z0), V(-bw, 0.12, z1), V(bw, 0.12, z1), V(bw, 0.12, z0), 1.4, (z1 - z0) / 2), MATS.ballast());
   // embankment shoulders
   b.add(quad(V(-bw - 1.4, -0.55, z0), V(-bw, 0.02, z1), V(-bw, 0.02, z0), V(-bw - 1.4, -0.55, z1), 1, (z1 - z0) / 3), MATS.ballast());
   b.add(quad(V(bw, 0.02, z0), V(bw + 1.4, -0.55, z1), V(bw + 1.4, -0.55, z0), V(bw, 0.02, z1), 1, (z1 - z0) / 3), MATS.ballast());
