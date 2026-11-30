@@ -272,14 +272,13 @@ export const blobPts = (cx: number, cy: number, B: Blob, n = 72): P2[] => {
 
 export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
   a,
-  // Watching the film again (frame at 45 s, both leads fill the frame), the heads
-  // read as circles — as wide as they are tall, jaw as full as the crown — not the
-  // tall egg the older notes described. Thresholding the pixels gave 0.74-0.63 h/w
-  // only because the cap and the white shirt merge into the face, so this is set by
-  // eye to 1:1 with a small chin taper.
-  b: a * (0.99 + 0.015 * (rnd(seed, 1) - 0.5)),
-  nTop: 2.00 + 0.06 * (rnd(seed, 2) - 0.5),
-  nBot: 2.10 + 0.06 * (rnd(seed, 3) - 0.5),
+  // Measured on the film frame at 45 s: the visible face is 194 px wide and 155 px
+  // tall, and the sides run almost straight for a stretch before the jaw turns in.
+  // With the crown hidden under the bowler, that is a head slightly wider than tall
+  // with a full, slightly squared jaw — not the perfect circle this used to draw.
+  b: a * (0.93 + 0.015 * (rnd(seed, 1) - 0.5)),
+  nTop: 2.45 + 0.08 * (rnd(seed, 2) - 0.5),
+  nBot: 2.55 + 0.08 * (rnd(seed, 3) - 0.5),
   egg: -0.05,
   asym: 0.03,
   rot: rad(2.5 * (rnd(seed, 7) - 0.5)),
@@ -861,7 +860,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 4.5 * u;
   const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : mix(jacketCol, INK, 0.52), footCol = xray ? "#3694cc" : o.boots;
-  const legW = 5.4 * u, footW = 6.6 * u;
+  const legW = 6.8 * u, footW = 8.4 * u;
 
   // Apply volume-conserving elastic squash/stretch & organic rubber-hose spine curvature globally on Pen!
   const syAll = clamp(squash, 0.78, 1.18);
@@ -928,7 +927,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = A ? [rad(A), 300, hipY] : null;
   const dress = (!!o.dress || o.torsoMode === "robe") && mode !== "sit" && mode !== "fall";
   const T: Blob = {
-    a: (((Bd.tw / 2) * W) / 1.04) * clamp(inflate, 0.72, 1.72), b: 0.5 * (torsoBot - (chin - 0.22 * HH)), nTop: 2.08, nBot: 2.52,
+    // Measured against the film: its shoulders are about 1.2x the head width, ours
+    // were 0.72x, so the cast read as a lollipop. 1.16 widens the torso to match.
+    a: (((Bd.tw / 2) * W) / 1.04) * clamp(inflate, 0.72, 1.72) * 1.16, b: 0.5 * (torsoBot - (chin - 0.22 * HH)), nTop: 2.08, nBot: 2.52,
     egg: o.build === "stout" ? 0.14 : 0.08, asym: 0.035 * facing, rot: 0, noise: 0.004, seed: seed + 7,
   };
   const tcx = 300 + 2 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
@@ -1035,7 +1036,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false, hand: 4.8 * u });
   }
 
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.0 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.hand ?? 4.8 * u); };
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 6.4 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], (a.hand ?? 4.8 * u) * 1.18); };
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");

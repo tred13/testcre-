@@ -368,7 +368,7 @@ RAW.forEach((raw, idx) => {
   let lineStart;
   if (t && t.e > t.s) {
     lineStart = t.s + (idx === 0 ? LEAD_IN : 0);
-    dur = t.e - t.s + 0.55; // tail so the frame lands on the last syllable
+    dur = t.e - t.s + 1.15; // a longer tail: every shot holds after its last syllable
   } else {
     dur = clamp(estWords / 3.5, 1.4, 7.5) + 0.45;
     lineStart = cursor + (idx === 0 ? LEAD_IN : 0.12);
