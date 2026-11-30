@@ -34,9 +34,11 @@ python scripts/build.py --stills 30,480     # two frames, no render
 
 Open `colab/testcr_render.ipynb`, pick a GPU runtime, run the cells. It clones the
 repo, installs, writes your `plan.json`, renders and offers the MP4 for download.
-The GPU is used by the voice stage; whether Chrome can also render the picture on
-it is probed per machine and reported, and it usually cannot on Colab — see the
-notebook's first cell. `bash colab/setup.sh` is the same setup for any fresh Linux box.
+The GPU is used by the voice stage. For the picture, `setup.sh` installs the NVIDIA
+EGL/Vulkan libraries and downloads Chrome for Testing, and `build.py` asks
+`chrome://gpu` before rendering — a software (SwiftShader) status is reported as
+such instead of being mistaken for a GPU run. `bash colab/setup.sh` is the same
+setup for any fresh Linux box.
 
 ## What a script looks like
 
@@ -89,7 +91,8 @@ if the script changed, it stops rather than putting old narration under new capt
 
 | machine | 60 s film |
 | --- | --- |
-| Colab T4, `RENDER_GL=angle`, full quality | ~8–15 min |
+| Colab T4, `RENDER_GL=angle-egl` (chrome-for-testing), full quality | ~8–15 min |
+| Colab T4 without the NVIDIA GL/Vulkan libs (SwiftShader) | hours (use `--quality fast --scale 0.5` for drafts) |
 | 4 CPU, SwiftShader, full quality | hours (use `--quality fast --scale 0.5` for drafts) |
 
 `--quality fast` drops the bloom + depth-of-field passes; the ink, grade and grain

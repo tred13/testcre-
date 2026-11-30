@@ -14,10 +14,10 @@ Everything is idempotent: same plan.json + same seed = same film.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,25 +99,30 @@ def mux(video, audio, out, scale=1.0):
     print(f"[build] {os.path.relpath(out, ROOT)}  ({size:.1f} MB)")
 
 
-def probe_gl(node, gl):
-    """True when Chrome can drive that WebGL renderer, judged on two frames."""
-    probe_out = os.path.join(tempfile.gettempdir(), "_glprobe.mp4")
-    e = dict(os.environ, RENDER_GL=gl, RENDER_QUALITY="fast")
+def probe_renderer(node, gl, remotion=None):
+    """(ok, webgl status) for one Chromium GL path, read from chrome://gpu.
+
+    Only "Hardware accelerated" counts. A refused context still renders through
+    SwiftShader and exits 0, so a successful probe render proves nothing about
+    whether the GPU was used — this is why the T4 run went to the CPU while
+    reporting success.
+    """
+    cmd = [
+        node, remotion or os.path.join(ROOT, "node_modules", ".bin", "remotion"),
+        "gpu", "--gl", gl, "--chrome-mode", "chrome-for-testing",
+    ]
     try:
-        p = subprocess.run(
-            [node, "scripts/render-video.mjs", "--out", probe_out, "--frames", "0-1",
-             "--scale", "0.25", "--concurrency", "1"],
-            cwd=ROOT, env=e, capture_output=True, text=True, timeout=600,
-        )
-        ok = p.returncode == 0 and os.path.exists(probe_out)
-    except Exception:
-        ok = False
-    finally:
-        try:
-            os.remove(probe_out)
-        except OSError:
-            pass
-    return ok
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=180)
+    except Exception as exc:  # noqa: BLE001 - a broken probe must not abort the build
+        return False, f"probe failed: {exc}"
+    out = re.sub(r"\x1b\[[0-9;]*m", "", p.stdout + p.stderr)
+    for line in out.splitlines():
+        key, _, value = line.partition(": ")
+        if key.strip() == "WebGL" and value.strip():
+            status = value.strip()
+            return status.lower().startswith("hardware accelerated"), status
+    tail = " / ".join(out.strip().splitlines()[-3:]) or f"exit {p.returncode}, no output"
+    return False, tail
 
 
 def main():
@@ -138,29 +143,37 @@ def main():
     py = sys.executable
     env = {"RENDER_QUALITY": args.quality}
 
-    # a GPU can be much faster here, but only when Chrome can actually reach it:
-    # on a headless Colab T4 the WebGL context falls back to "Disabled" and the
-    # whole render aborts. Probe one frame first (seconds) before the long run.
+    # a GPU can be much faster here, but only when Chrome can actually reach it.
+    # Remotion's default browser (chrome-headless-shell, old headless) has no GPU
+    # process at all; Chrome for Testing in headless=new is the only one that can
+    # open a hardware WebGL context on Linux. Ask chrome://gpu which it got.
     cores = os.cpu_count() or 1
     gpu = gpu_name()
     if gpu and "RENDER_GL" not in os.environ:
-        # egl is the one path that reaches a real GPU in headless Chrome on Linux
-        # (Colab T4 included); angle is the older attempt. Both are probed on two
-        # frames, because a refused context otherwise costs the whole render.
         chosen = ""
-        for gl in ("vulkan", "egl", "angle"):
-            print(f"[build] GPU: {gpu} — probing {gl} with two frames", flush=True)
-            if probe_gl(node, gl):
+        for gl in ("angle-egl", "vulkan", "angle"):
+            print(f"[build] GPU: {gpu} — probing {gl} via chrome://gpu (Chrome for Testing)", flush=True)
+            ok, status = probe_renderer(node, gl)
+            print(f"[build]   WebGL: {status}", flush=True)
+            if ok:
                 chosen = gl
                 break
         if chosen:
             os.environ["RENDER_GL"] = chosen
-            print(f"[build] {chosen} works: rendering on the GPU", flush=True)
+            if chosen == "angle-egl":
+                # ANGLE speaks EGL directly; point glvnd at the NVIDIA ICD so it
+                # does not fall back to Mesa's software EGL.
+                icd = "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+                if os.path.exists(icd):
+                    os.environ.setdefault("__EGL_VENDOR_LIBRARY_FILENAMES", icd)
+            print(f"[build] {chosen} is hardware accelerated: rendering on the GPU", flush=True)
         else:
             os.environ["RENDER_GL"] = "swangle"
             print(f"[build] Chrome cannot open a GPU WebGL context with {gpu} here;\n"
                   "[build] the picture runs on the CPU with the software rasteriser (the voice stage\n"
-                  "[build] still uses the GPU). Expect minutes per shot, not seconds.", flush=True)
+                  "[build] still uses the GPU). Expect minutes per shot, not seconds.\n"
+                  "[build] Run `bash colab/setup.sh` — it installs the NVIDIA GL/Vulkan libraries\n"
+                  "[build] Chrome needs before a T4 can be reached.", flush=True)
     elif gpu:
         print(f"[build] GPU: {gpu} — RENDER_GL={os.environ['RENDER_GL']} from the environment", flush=True)
     else:
@@ -174,7 +187,8 @@ def main():
         want = cores
     # Software rasterising is already multi-threaded inside each tab; extra tabs
     # on a CPU-only box just thrash (load 7 on 4 cores) and make every frame slower.
-    if os.environ.get("RENDER_GL") != "angle" and "--concurrency" not in sys.argv:
+    software = os.environ.get("RENDER_GL") in ("swangle", "swiftshader")
+    if software and "--concurrency" not in sys.argv:
         want = min(want, 2)
     args.concurrency = str(want)
 
@@ -220,7 +234,7 @@ def main():
         cmd += ["--scale", args.scale]
     if args.frames:
         cmd += ["--frames", args.frames]
-    if not run(cmd, env=env, allow_fail=True) and os.environ.get("RENDER_GL") in ("egl", "angle"):
+    if not run(cmd, env=env, allow_fail=True) and os.environ.get("RENDER_GL") != "swangle":
         print(f"[build] {os.environ['RENDER_GL']} could not drive the GPU — retrying with the\n"
               "[build] software rasteriser (slower; expect minutes per shot, not seconds)", flush=True)
         os.environ["RENDER_GL"] = "swangle"

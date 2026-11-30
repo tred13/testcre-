@@ -1,5 +1,6 @@
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { glSettings } from "./gl-options.mjs";
 import os from "node:os";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -41,6 +42,9 @@ if (concurrency > cores) {
 const outputLocation = path.resolve(outFile);
 mkdirSync(path.dirname(outputLocation), { recursive: true });
 
+const { gl, chromeMode, flags } = glSettings();
+console.log(`Renderer: gl=${gl} chromeMode=${chromeMode}`);
+
 console.log(`Bundling ${compId} from ${entry}...`);
 const t0 = Date.now();
 const serveUrl = await bundle({
@@ -52,6 +56,8 @@ const composition = await selectComposition({
   serveUrl,
   id: compId,
   timeoutInMilliseconds,
+  chromeMode,
+  chromiumOptions: { gl, flags },
 });
 
 console.log(
@@ -72,7 +78,8 @@ await renderMedia({
   timeoutInMilliseconds,
   ...(frameRange ? { frameRange } : {}),
   concurrency,
-  chromiumOptions: { gl: (process.env.RENDER_GL || "swangle") },
+  chromeMode,
+  chromiumOptions: { gl, flags },
   onProgress: ({ progress, renderedFrames, encodedFrames }) => {
     const pct = Math.floor(progress * 100);
     if (pct >= lastLoggedPct + 5 || pct === 100) {

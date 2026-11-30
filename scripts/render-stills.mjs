@@ -1,5 +1,6 @@
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
+import { glSettings } from "./gl-options.mjs";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
@@ -26,6 +27,9 @@ const TARGET_FRAMES = frames.length ? frames : [12, 45, 76, 120];
 const outDir = path.resolve(outDirArg);
 mkdirSync(outDir, { recursive: true });
 
+const { gl, chromeMode, flags } = glSettings();
+console.log(`Renderer: gl=${gl} chromeMode=${chromeMode}`);
+
 console.log(`Bundling ${compId} from ${entry}...`);
 const serveUrl = await bundle({
   entryPoint: path.resolve(entry),
@@ -36,6 +40,8 @@ const composition = await selectComposition({
   serveUrl,
   id: compId,
   timeoutInMilliseconds,
+  chromeMode,
+  chromiumOptions: { gl, flags },
 });
 
 for (const frame of TARGET_FRAMES) {
@@ -50,7 +56,8 @@ for (const frame of TARGET_FRAMES) {
     jpegQuality: 88,
     scale,
     timeoutInMilliseconds,
-    chromiumOptions: { gl: (process.env.RENDER_GL || "swangle") },
+    chromeMode,
+    chromiumOptions: { gl, flags },
   });
   console.log(`Rendered f=${frame} -> ${out} (${Date.now() - t0}ms)`);
 }
