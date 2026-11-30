@@ -37,9 +37,9 @@ const railTex = () =>
   });
 
 const MATS = {
-  rail: () => lam("railMat", () => ({ map: rep(railTex(), 1, 8), color: "#c8ccd4" })),
-  sleeper: () => lam("sleeper", () => ({ map: rep(planks(), 1, 1), color: "#a3764e" })),
-  ballast: () => lam("ballast", () => ({ map: rep(bed(), 8, 34), color: "#e0c9a2" })),
+  rail: () => lam("railMat", () => ({ map: rep(railTex(), 1, 8), color: "#e4e8ee" })),
+  sleeper: () => lam("sleeper", () => ({ map: rep(planks(), 1, 1), color: "#6b452a" })),
+  ballast: () => lam("ballast", () => ({ map: rep(bed(), 1, 1.5), color: "#e0c9a2" })),
   cliffWarm: () => lam("cliffWarm", () => ({ map: rep(slateRockHD("#c2794f", "#8a4526"), 5, 1.6), color: "#d99a6e" })),
   cliffWarm2: () => lam("cliffWarm2", () => ({ map: rep(slateRockHD("#a95c38", "#6d3418"), 6, 2), color: "#bd7f59" })),
   cliffWarm3: () => lam("cliffWarm3", () => ({ map: rep(slateRockHD("#d89a६6".replace("६","6"), "#9c5a30"), 2, 2), color: "#f2c39a" })),
@@ -151,9 +151,10 @@ const track = (b: Batch, z0: number, z1: number, opts: { ballastW?: number; gaug
   b.add(quad(V(-bw - 1.4, -0.55, z0), V(-bw, 0.02, z1), V(-bw, 0.02, z0), V(-bw - 1.4, -0.55, z1), 1, (z1 - z0) / 3), MATS.ballast());
   b.add(quad(V(bw, 0.02, z0), V(bw + 1.4, -0.55, z1), V(bw + 1.4, -0.55, z0), V(bw, 0.02, z1), 1, (z1 - z0) / 3), MATS.ballast());
   if (opts.sleeper !== false) {
+    const sw = Math.min(1.12, bw - 0.12); // a sleeper is ~2.6 m long, not the whole ballast bed
     for (let z = z1; z > z0; z -= 0.72) {
       const t = 1 - Math.min(1, (z1 - z) / 60);
-      box(b, -bw + 0.12, 0.02, z - 0.12, bw - 0.12, 0.14 + t * 0.02, z + 0.12, MATS.sleeper());
+      box(b, -sw, 0.02, z - 0.12, sw, 0.14 + t * 0.02, z + 0.12, MATS.sleeper());
     }
   }
   for (const s of [-1, 1]) {

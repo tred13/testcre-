@@ -788,9 +788,9 @@ export type Prop =
   | ["cash", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
-  adult: { a: 118, torso: 1.10, legs: 1.38, tw: 0.78 },
-  stout: { a: 118, torso: 1.14, legs: 1.32, tw: 0.88 },
-  kid: { a: 112, torso: 0.88, legs: 1.02, tw: 0.72 },
+  adult: { a: 118, torso: 1.10, legs: 1.20, tw: 0.78 },
+  stout: { a: 118, torso: 1.14, legs: 1.16, tw: 0.88 },
+  kid: { a: 112, torso: 0.88, legs: 0.94, tw: 0.72 },
 };
 
 export type ArmPose = "hang" | "hip" | "point" | "raise" | "think" | "shrug" | "wave";

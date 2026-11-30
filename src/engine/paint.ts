@@ -105,9 +105,20 @@ export const water = () => ctex("water", 512, 512, (g, r) => {
   for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,255,255,.8)"; g.fillRect(r() * 512, r() * 512, 6 + r() * 8, 2); }
 });
 
+/** ballast: the film's bed is vivid, high-contrast mixed stone (orange / rust / slate / pale),
+ *  not a flat sand tone — every pebble gets a dark rim so it still reads at 720 px wide */
 export const bed = () => ctex("bed", 512, 512, (g, r) => {
-  g.fillStyle = "#a88f62"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 260; i++) { g.fillStyle = pick(r, ["#8f7a52", "#bca37a", "#9c8a66", "#7d6c4c"]); g.beginPath(); g.ellipse(r() * 512, r() * 512, 4 + r() * 9, 3 + r() * 6, r() * 3, 0, 7); g.fill(); }
+  g.fillStyle = "#3a2a26"; g.fillRect(0, 0, 512, 512);
+  const cols = ["#c8783f", "#e0954f", "#a8552f", "#8a8f9c", "#c9b48d", "#6f5a52", "#d9a066", "#9c5a45"];
+  g.lineWidth = 2;
+  for (let i = 0; i < 900; i++) {
+    const x = r() * 512, y = r() * 512, rx = 5 + r() * 11, ry = 4 + r() * 8, a = r() * 3;
+    g.fillStyle = pick(r, cols);
+    g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill();
+    g.strokeStyle = "rgba(32,20,20,.65)"; g.stroke();
+    g.fillStyle = "rgba(255,242,220,.28)";
+    g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.35, rx * 0.45, ry * 0.35, a, 0, 7); g.fill();
+  }
 });
 
 export const roof = (col: string) => ctex("roof" + col, 512, 512, (g, r) => {

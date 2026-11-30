@@ -260,7 +260,7 @@ export function stageCast(ctx: CastCtx) {
       const dir = light === "golden" ? -0.85 : -0.52;
       tail.mesh.position.set(x + dir * 0.5, y + gy - 0.005, z - 0.44 * member.scale);
       tail.mesh.rotation.set(-Math.PI / 2, 0, light === "golden" ? -1.15 : -0.78);
-      tail.mesh.scale.set(1.2 * member.scale, 2.4 * member.scale, 1);
+      tail.mesh.scale.set(1.45 * member.scale, 3.0 * member.scale, 1);
       tail.mesh.visible = true;
     }
     // payoff burst
