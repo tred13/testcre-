@@ -136,7 +136,7 @@ def main():
     ap.add_argument("--quality", default=os.environ.get("RENDER_QUALITY", "full"), choices=["full", "fast"])
     ap.add_argument("--scale", default=None)
     ap.add_argument("--stills", default=None)
-    ap.add_argument("--concurrency", default=os.environ.get("RENDER_CONCURRENCY", "2"))
+    ap.add_argument("--concurrency", default=os.environ.get("RENDER_CONCURRENCY", str(os.cpu_count() or 2)))
     ap.add_argument("--frames", default=None, help="render only a slice, e.g. 0-90 (draft check)")
     ap.add_argument("--out", default=os.path.join(OUT, "short.mp4"))
     args = ap.parse_args()
@@ -218,6 +218,13 @@ def main():
 
     # 2. timing -> story IR ---------------------------------------------------
     run([node, "scripts/compile-plan.mjs"] + ([] if has_voice() else ["--estimate"]))
+    try:
+        with open(os.path.join(ROOT, "public", "story.json"), encoding="utf-8") as fh:
+            _story = json.load(fh)
+        print(f"[build] film length: {_story['durationSec']}s, {len(_story['shots'])} shots, "
+              f"{_story['totalFrames']} frames")
+    except Exception:  # noqa: BLE001 - a missing story simply means the step already failed
+        pass
 
     # 3. score + mix ----------------------------------------------------------
     if not args.skip_audio:

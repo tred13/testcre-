@@ -550,7 +550,7 @@ if (wordsDoc?.words?.length) {
 /* explicit length: "targetSec" in the plan holds the last shot open so the piece runs
    at least that long. A one-line script is otherwise ~3 s and there is no way to watch
    the walk or the camera move. */
-const targetSec = Number(plan.targetSec ?? 15);
+const targetSec = Number(plan.targetSec ?? 0);
 if (targetSec > 0 && shots.length) {
   const want = Math.round(targetSec * fps);
   const last = shots[shots.length - 1];
