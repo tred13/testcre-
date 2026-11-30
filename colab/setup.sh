@@ -95,9 +95,19 @@ if not good():
 PY
 
   echo "== chatterbox tts =="
-  # This line is the install itself; the torchvision block above only keeps pip
-  # from leaving a half-overwritten torchvision behind.
-  python3 -m pip install -q chatterbox-tts
+  # Installed without its pins: chatterbox-tts wants numpy<2 and torch==2.6.0.
+  # On Colab (Python 3.12, numpy 2, torch 2.x) pip either downgrades numpy —
+  # which breaks opencv/thinc — or builds an old numpy from source and fails
+  # (resemble-ai/chatterbox#405). Colab's numpy and torch stay; only the
+  # packages chatterbox imports are added.
+  python3 -m pip install -q --no-deps chatterbox-tts
+  python3 -m pip install -q "librosa==0.11.0" s3tokenizer "diffusers==0.29.0" \
+    "resemble-perth>=1.0.0" "conformer==0.3.2" "safetensors==0.5.3" \
+    "pykakasi==2.3.0" pyloudnorm omegaconf "transformers>=4.46,<6" || true
+  # Last resort: the plain install, pins and all, only if the above left nothing.
+  if ! python3 -c "from chatterbox.tts import ChatterboxTTS" 2>/dev/null; then
+    python3 -m pip install -q chatterbox-tts || true
+  fi
 
   echo "== voice stage check =="
   python3 - <<'PY'
@@ -105,8 +115,8 @@ try:
     from chatterbox.tts import ChatterboxTTS  # noqa: F401
     print("  chatterbox.tts imports: the voice stage will run")
 except Exception as e:
-    print(f"  chatterbox.tts failed: {e}")
-    print("  the build will use the bundled public/audio/voice.wav instead")
+    print(f"  FAILED: chatterbox.tts does not import ({e})")
+    print("  the build falls back to the bundled public/audio/voice.wav; the picture still renders")
 PY
 fi
 
