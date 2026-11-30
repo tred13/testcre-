@@ -54,9 +54,10 @@ setup for any fresh Linux box.
 }
 ```
 
-`"targetSec": 15` at the top level holds the last shot open until the piece runs at
-least that long — a one-line script is otherwise about three seconds and there is
-nothing to watch. It never shortens a longer script.
+Every piece runs at least 15 s: the last shot is held open until then, because a
+one-line script is otherwise about three seconds and there is nothing to watch. Set
+`"targetSec"` at the top level to change that floor (`"targetSec": 0` turns it off).
+It never shortens a longer script.
 
 Full schema and vocabulary: `prompts/script_writer.md` (also the exact prompt to give
 a model). A 14-shot working example: `examples/plan.example.json`.
