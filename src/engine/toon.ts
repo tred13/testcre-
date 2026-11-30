@@ -272,13 +272,13 @@ export const blobPts = (cx: number, cy: number, B: Blob, n = 72): P2[] => {
 
 export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
   a,
-  // Measured on the film frame at 45 s: the visible face is 194 px wide and 155 px
-  // tall, and the sides run almost straight for a stretch before the jaw turns in.
-  // With the crown hidden under the bowler, that is a head slightly wider than tall
-  // with a full, slightly squared jaw — not the perfect circle this used to draw.
-  b: a * (0.93 + 0.015 * (rnd(seed, 1) - 0.5)),
-  nTop: 2.45 + 0.08 * (rnd(seed, 2) - 0.5),
-  nBot: 2.55 + 0.08 * (rnd(seed, 3) - 0.5),
+  // Measured across three frames of the film (the hero at 2 s and 15 s, the boss at
+  // 11.5 s): face w/h 0.93, 0.89 and 1.07 — a circle within 7%, never a wide oval.
+  // What makes it read as "not a ball" is the jaw: it stays wide low down and then
+  // turns in quickly, so nBot is high and the chin taper is small.
+  b: a * (0.97 + 0.015 * (rnd(seed, 1) - 0.5)),
+  nTop: 2.20 + 0.08 * (rnd(seed, 2) - 0.5),
+  nBot: 2.35 + 0.08 * (rnd(seed, 3) - 0.5),
   egg: -0.05,
   asym: 0.03,
   rot: rad(2.5 * (rnd(seed, 7) - 0.5)),
@@ -729,7 +729,14 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.ell(cx, yb + 2 * u, 0.56 * W, 0.05 * HH, shade(col, 0.72), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "flatcap") {
     // soft striped workman's cap, worn flat over the brow with a small front peak
-    const yb = crown + 0.2 * HH, ht = 0.3 * HH, wb = 0.28 * W, wt = 0.3 * W;
+    // the film's cap is a wide beret that overhangs the brow; a narrow one perched on
+    // the crown made the head read as bald
+    const yb = crown + 0.26 * HH, ht = 0.34 * HH, wb = 0.44 * W, wt = 0.48 * W;
+    if (o.hair) {
+      const hcol = xray ? "#359be0" : o.hair;
+      // side hair hangs from under the cap down past the cheek, not two tufts on top
+      for (const s of [-1, 1]) p.ell(cx + s * 0.47 * W, crown + 0.26 * HH, 0.12 * W, 0.24 * HH, hcol, ow);
+    }
     const col = o.cap ?? "#2f5f86";
     const body = R([
       [cx - wb - 4 * u, yb + 3 * u],
@@ -860,7 +867,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 4.5 * u;
   const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : mix(jacketCol, INK, 0.52), footCol = xray ? "#3694cc" : o.boots;
-  const legW = 6.8 * u, footW = 8.4 * u;
+  const legW = 5.2 * u, footW = 6.2 * u;
 
   // Apply volume-conserving elastic squash/stretch & organic rubber-hose spine curvature globally on Pen!
   const syAll = clamp(squash, 0.78, 1.18);
@@ -1036,7 +1043,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false, hand: 4.8 * u });
   }
 
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 6.4 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], (a.hand ?? 4.8 * u) * 1.18); };
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 4.6 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.hand ?? 4.4 * u); };
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");
