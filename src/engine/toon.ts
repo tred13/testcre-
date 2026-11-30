@@ -40,6 +40,8 @@ export type Outfit = {
   overalls?: string;
   torsoMode?: "capsule" | "robe";
   pocketWatch?: boolean;
+  /** long jacket lapels down the chest, as on the film's tycoon and conductors */
+  lapels?: boolean | string;
   collar?: boolean | string;
   waistBelt?: string | boolean;
   pantsTop?: number;
@@ -300,7 +302,7 @@ type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "happyArc" | "dash" | "
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "teeth_grid" | "teeth_box" | "talk_a" | "lick" | "trollGrin" | "wide";
 
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
-  neutral: { eye: ["lid", "lid"], brow: [1.6, -1.4], mouth: "dash" },
+  neutral: { eye: ["lid", "lid"], brow: [1.6, -1.4], mouth: "frown" },
   stern: { eye: ["lid", "lid"], brow: [3.0, -2.0], mouth: "dash" },
   grin: { eye: ["dot", "dot"], brow: [-2.5, -2.5], mouth: "smileWide" },
   laugh: { eye: ["happyArc", "happyArc"], brow: [-3.5, -3.5], mouth: "laugh" },
@@ -1092,16 +1094,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
       if (o.tie) {
         const tx = tcx + 2 * u * facing;
-        p.poly([[tx - 15 * u, chin + 1 * u], [tx + 15 * u, chin + 1 * u], [tx, chin + 28 * u]], WHITE, 1.4 * u);
-        p.poly([[tx - 5.2 * u, chin + 4 * u], [tx + 5.2 * u, chin + 4 * u], [tx + 6.8 * u, chin + 42 * u], [tx, chin + 50 * u], [tx - 6.8 * u, chin + 42 * u]], o.tie, 1.6 * u);
-        p.poly([[tx - 6 * u, chin + 2 * u], [tx + 6 * u, chin + 2 * u], [tx + 4 * u, chin + 10 * u], [tx - 4 * u, chin + 10 * u]], o.tie, 1.6 * u);
-      }
-      if (o.collar || o.tie) {
+        p.poly([[tx - 15 * u, chin + 1 * u], [tx + 15 * u, chin + 1 * u], [tx, chin + 26 * u]], WHITE, 1.4 * u);
+      } else if (o.collar) {
         const tx = tcx + 2 * u * facing;
         const cCol = typeof o.collar === "string" ? o.collar : mix(jacketCol, WHITE, 0.78);
         for (const s of [-1, 1]) {
           p.poly([[tx, chin + 2 * u], [tx + s * 15 * u, chin + 2 * u], [tx + s * 12 * u, chin + 15 * u], [tx + s * 2.5 * u, chin + 10 * u]], cCol, 1.5 * u);
-          p.poly(rrect(tx + s * 13 * u - 6 * u, chin + 28 * u, tx + s * 13 * u + 6 * u, chin + 38 * u, 1.4 * u), shade(jacketCol, 0.88), 1.2 * u);
         }
       }
       if (o.belt) {
@@ -1116,12 +1114,36 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
           p.band([[tcx - 1.2 * T.a, ry], [tcx + 1.2 * T.a, ry]], "#f5f4d6", 0.065 * HH, 1.2 * u);
         }
       }
-      if (o.pocketWatch) p.arc(tcx + 8 * u, chin + 48 * u, 14 * u, 12 * u, 15, 165, 2 * u, "#f0c84b");
-      for (let i = 0; i < 4; i++) {
-        if (o.tie || o.overalls) break;
+      const jacketV = o.lapels ?? (o.tie || o.collar);
+      if (jacketV) {
+        const lx = tcx + 2 * u * facing;
+        const lc = typeof o.lapels === "string" ? o.lapels : shade(jacketCol, 0.80);
+        for (const s of [-1, 1]) {
+          p.poly([
+            [lx + s * 0.13 * T.a, chin + 0.06 * HH],
+            [lx + s * 0.48 * T.a, chin - 0.02 * HH],
+            [lx + s * 0.40 * T.a, chin + 0.42 * HH],
+            [lx + s * 0.12 * T.a, chin + 0.74 * HH],
+            [lx + s * 0.10 * T.a, chin + 0.24 * HH],
+          ], lc, 1.4 * u);
+        }
+        if (o.tie) {
+          const tx = tcx + 2 * u * facing;
+          p.poly([[tx - 6 * u, chin + 2 * u], [tx + 6 * u, chin + 2 * u], [tx + 4.4 * u, chin + 9 * u], [tx - 4.4 * u, chin + 9 * u]], o.tie, 1.5 * u);
+          p.poly([[tx - 5 * u, chin + 9 * u], [tx + 5 * u, chin + 9 * u], [tx + 6 * u, chin + 24 * u], [tx, chin + 32 * u], [tx - 6 * u, chin + 24 * u]], o.tie, 1.5 * u);
+        }
+        p.band([[lx - 0.30 * T.a, chin + 0.36 * HH], [lx - 0.06 * T.a, chin + 0.36 * HH]], shade(jacketCol, 0.74), 4.2 * u, 1.1 * u);
+      }
+      if (o.pocketWatch) {
+        const cy = chin + 0.30 * HH;
+        p.arc(tcx - 0.02 * T.a, cy + 0.16 * HH, 0.17 * T.a, 0.10 * HH, 20, 160, 2.4 * u, "#e8c85a");
+        p.dot(tcx - 0.19 * T.a, cy + 0.10 * HH, 2.8 * u, "#e8c85a");
+      }
+      if (!o.overalls) for (let i = 0; i < (jacketV ? 3 : 4); i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
-        p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(jacketCol, 0.7));
+        const bx = jacketV ? tcx - 0.20 * T.a : tcx + 2 * u * facing;
+        p.dot(bx, y, 2.2 * u + 0.8 * u, INK); p.dot(bx, y, 2.2 * u, o.buttons ?? shade(jacketCol, 0.7));
       }
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
