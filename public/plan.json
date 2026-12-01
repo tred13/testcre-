@@ -4,6 +4,9 @@
   "width": 720,
   "height": 1280,
   "look": { "time": "day", "palette": "canyon" },
+  "flags": { "noInkCards": true, "postGrainMax": 0.006 },
+  "description": "1893: a railman lays the straightest track ever built, then the sun bends it. Why perfect railroads don't work.",
+  "hashtags": ["#railroads", "#engineering", "#history", "#shorts"],
   "voice": { "engine": "chatterbox", "seed": 42, "exaggeration": 0.55, "cfg_weight": 0.5, "speed": 1.0 },
   "music": { "mood": "curious", "bpm": 112, "key": "D" },
   "characters": [
