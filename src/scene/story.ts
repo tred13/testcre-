@@ -80,7 +80,7 @@ export const camAt = (f: number): CamSpec => {
       pos = add(target(1.35, 3.05, 9.2), [-0.9 * creep, -0.35 * creep, -1.1 * creep]);
       look = add(target(0, 1.25, -1.6), [0, 0.25 * creep, 0]);
       fov = 33;
-      cInf = 3;
+      cInf = 0.8;
       break;
     }
     case "profile": {
@@ -88,7 +88,7 @@ export const camAt = (f: number): CamSpec => {
       pos = add(target(3.5, 1.2, 2.1), [-1.4 * creep, 0.02 * creep, -0.3 * creep]);
       look = target(0, 1.12, 0);
       fov = 36;
-      cInf = 3.4;
+      cInf = 0.9;
       break;
     }
     case "tele": {
@@ -148,7 +148,7 @@ export const camAt = (f: number): CamSpec => {
       pos = add(target(0.3, 1.55, 2.55), [0.22 * creep + 0.02 * Math.sin(sec * 0.6), -0.03 * creep, -0.95 * creep]);
       look = target(0, 1.42, 0);
       fov = 29;
-      cInf = 2;
+      cInf = 0.5;
       break;
     }
     case "whip": {
@@ -174,7 +174,7 @@ export const camAt = (f: number): CamSpec => {
       pos = add(target(0.26, 0.95, 4.85), [0.22 * creep, 0.10 * creep, -1.75 * creep]);
       look = target(0, 1.08 + 0.05 * creep, 0);
       fov = 41;
-      cInf = 4.2;
+      cInf = 0.4;
       break;
     }
   }
