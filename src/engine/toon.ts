@@ -866,7 +866,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     : sole - Bd.legs * HH + bob + kneeSink;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : mix(jacketCol, INK, 0.5), footCol = xray ? "#3694cc" : o.boots;
+  const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : INK, footCol = xray ? "#3694cc" : o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
 
   // Apply volume-conserving elastic squash/stretch & organic rubber-hose spine curvature globally on Pen!
@@ -1390,7 +1390,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     egg: 0.1, asym: 0.06, rot: 0, noise: 0.006, seed: seed + 7,
   };
   const tcx = 300 + 2 * u, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
-  const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);
+  const armCol = INK, farArm = mix(INK, o.jacket, 0.22);
   const S: P2 = [tcx + 0.05 * T.a, chin + 0.14 * HH], aLen = 0.95 * HH;
   const swingArm = (ang: number): [P2, P2, P2] => {
     const e: P2 = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16) * Math.sign(ang || 1);
