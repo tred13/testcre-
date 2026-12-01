@@ -292,7 +292,7 @@ def main() -> int:
     voice = plan.get("voice", {})
     check("37_voice_default_fish", voice.get("model") == "s2-pro" and bool(voice.get("referenceId")), f"Fish s2-pro ref={voice.get('referenceId')}")
 
-    distinct_lights = {s.get("light") for s in shots}
+    distinct_lights = {s.get("light") for s in shots if s.get("light")}
     check("38_lighting_turn_shift", len(distinct_lights) >= 2, f"lighting presets used: {sorted(distinct_lights)}")
 
     title = str(plan.get("title", "")).strip()

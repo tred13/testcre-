@@ -276,13 +276,13 @@ export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
   // 11.5 s): face w/h 0.93, 0.89 and 1.07 — a circle within 7%, never a wide oval.
   // What makes it read as "not a ball" is the jaw: it stays wide low down and then
   // turns in quickly, so nBot is high and the chin taper is small.
-  b: a * (0.97 + 0.015 * (rnd(seed, 1) - 0.5)),
-  nTop: 2.20 + 0.08 * (rnd(seed, 2) - 0.5),
-  nBot: 2.35 + 0.08 * (rnd(seed, 3) - 0.5),
-  egg: -0.05,
-  asym: 0.03,
-  rot: rad(2.5 * (rnd(seed, 7) - 0.5)),
-  noise: 0.006,
+  b: a * (0.94 + 0.08 * (rnd(seed, 1) - 0.5)),
+  nTop: 1.75 + 0.3 * (rnd(seed, 2) - 0.5),
+  nBot: 2.3 + 0.3 * (rnd(seed, 3) - 0.5),
+  egg: -0.12 + 0.06 * (rnd(seed, 4) - 0.5),
+  asym: (0.06 + 0.04 * rnd(seed, 5)) * (facing || (rnd(seed, 6) < 0.5 ? -1 : 1)),
+  rot: rad(8 * (rnd(seed, 7) - 0.5)),
+  noise: 0.008,
   seed,
 });
 
@@ -794,9 +794,9 @@ export type Prop =
   | ["cash", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
-  adult: { a: 118, torso: 1.10, legs: 1.20, tw: 0.78 },
-  stout: { a: 118, torso: 1.14, legs: 1.16, tw: 0.88 },
-  kid: { a: 112, torso: 0.88, legs: 0.94, tw: 0.72 },
+  adult: { a: 118, torso: 1.10, legs: 1.40, tw: 0.78 },
+  stout: { a: 118, torso: 1.15, legs: 1.32, tw: 0.88 },
+  kid: { a: 112, torso: 0.85, legs: 1.00, tw: 0.72 },
 };
 
 export type ArmPose = "hang" | "hip" | "point" | "raise" | "think" | "shrug" | "wave";
@@ -865,9 +865,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     : mode === "crouch" ? sole - 0.86 * Bd.legs * HH + bob + kneeSink * 0.5
     : sole - Bd.legs * HH + bob + kneeSink;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
-  const thick = thickAngle(light), ow = 4.5 * u;
+  const thick = thickAngle(light), ow = 5 * u;
   const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : mix(jacketCol, INK, 0.2), footCol = xray ? "#3694cc" : o.boots;
-  const legW = 9 * u, footW = 10.5 * u;
+  const legW = 5.8 * u, footW = 7.5 * u;
 
   // Apply volume-conserving elastic squash/stretch & organic rubber-hose spine curvature globally on Pen!
   const syAll = clamp(squash, 0.78, 1.18);
@@ -1045,8 +1045,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 
   const drawArm = (a: Arm) => {
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), legW, armCol);
-    const hr = Math.max(a.hand ?? 0, 12 * u);
-    p.ell(a.pts[2][0], a.pts[2][1], hr, hr, skin, 2.4 * u);
+    const hr = Math.max(a.hand ?? 0, 6 * u);
+    p.ell(a.pts[2][0], a.pts[2][1], hr, hr, skin, 1.6 * u);
   };
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
