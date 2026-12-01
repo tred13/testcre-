@@ -27,25 +27,56 @@ npx remotion browser ensure 2>/dev/null || echo "  (will download on first rende
 echo "== chrome for testing (GPU-capable headless) =="
 # chrome-headless-shell (old headless) has no GPU process, so a T4 can only ever
 # reach SwiftShader there. The full Chrome for Testing binary in headless=new is
-# the one that can open a hardware WebGL context (Remotion --chrome-mode).
-npx remotion gpu --gl=angle-egl --chrome-mode=chrome-for-testing 2>&1 | tail -5 || true
+# the one that can open a hardware WebGL context (Remotion --chrome-mode). It is
+# downloaded here, but not started yet: it needs the system libraries below first.
+CFT=node_modules/.remotion/chrome-for-testing/linux64/chrome-linux64/chrome
+# It is downloaded by the probe below (only that command takes --chrome-mode).
 
-# Headless Chrome on Colab refuses a GPU WebGL context until the NVIDIA GL/Vulkan
-# libraries are present (Chrome team, developer.chrome.com/blog/supercharge-web-ai-testing).
+# headless=new links against GTK/ATK and the usual X/ALSA stack. Colab does not
+# ship all of it, and a missing one makes the browser die at startup with
+# "libatk-1.0.so.0: cannot open shared object file" — which reads like "no GPU"
+# but means "Chrome never ran". Each package is installed on its own so that one
+# unavailable name cannot abort the rest (that bug kept libatk1.0-0 uninstalled).
+echo "== headless chrome system libraries =="
+apt-get update -qq || true
+CHROME_LIBS="libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libcups2 libdrm2
+  libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libnss3
+  libnspr4 libpango-1.0-0 libcairo2 libasound2 libxshmfence1 libx11-xcb1
+  libxcb-dri3-0 libgtk-3-0 fonts-liberation"
+apt_one() {   # plain name first, then the 24.04 rename (libatk1.0-0 -> libatk1.0-0t64)
+  apt-get install -y -qq --no-install-recommends "$1" >/dev/null 2>&1 && return 0
+  case "$1" in *t64) return 1 ;; esac
+  apt-get install -y -qq --no-install-recommends "$1t64" >/dev/null 2>&1
+}
+APT_MISSING=""
+for p in $CHROME_LIBS; do apt_one "$p" || APT_MISSING="$APT_MISSING $p"; done
+[ -n "$APT_MISSING" ] && echo "  unavailable:$APT_MISSING" || echo "  all present"
+
+# The NVIDIA GL/Vulkan runtime is what a hardware WebGL context needs on top of
+# that (Chrome team, developer.chrome.com/blog/supercharge-web-ai-testing). Colab's
+# apt sources usually do not carry libnvidia-gl-<driver>, so this is best effort and
+# never blocks the rest of setup.
 echo "== GPU WebGL support =="
 if command -v nvidia-smi >/dev/null 2>&1; then
   DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | cut -d. -f1)
-  # libgbm1/libnss3/libxkbcommon0 etc. are what headless=new needs to start at all.
-  if apt-get install -y -qq "libnvidia-gl-${DRV}" libegl1 libvulkan1 vulkan-tools \
-       libgbm1 libnss3 libxkbcommon0 libatk-bridge2.0-0 libcups2 libdrm2 \
-       libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 \
-       libasound2 >/dev/null 2>&1; then
-    echo "  libnvidia-gl-${DRV} + EGL/Vulkan runtime installed"
-    command -v vulkaninfo >/dev/null && vulkaninfo --summary 2>/dev/null \
-      | grep -E "GPU id|deviceName|driverVersion" | head -4 || true
+  apt-get install -y -qq --no-install-recommends libegl1 libvulkan1 vulkan-tools \
+    >/dev/null 2>&1 || true
+  if apt-get install -y -qq --no-install-recommends "libnvidia-gl-${DRV}" >/dev/null 2>&1; then
+    echo "  libnvidia-gl-${DRV} installed (EGL/Vulkan runtime present)"
   else
-    echo "  could not install libnvidia-gl-${DRV}; the picture will render on the CPU"
+    echo "  libnvidia-gl-${DRV} is not in the apt sources: no vendor GL runtime,"
+    echo "  so Chrome falls back to SwiftShader (CPU) for the picture"
   fi
+  command -v vulkaninfo >/dev/null && vulkaninfo --summary 2>/dev/null \
+    | grep -E "GPU id|deviceName|driverVersion" | head -4 || true
+fi
+
+# Now the probe can mean something: same command the build uses, and it also
+# downloads chrome-for-testing the first time. Read its last line, not its exit code.
+npx remotion gpu --gl=angle-egl --chrome-mode=chrome-for-testing 2>&1 | tail -6 || true
+if [ -x "$CFT" ]; then
+  N=$(ldd "$CFT" 2>/dev/null | grep -c "not found" || true)
+  echo "  chrome-for-testing: $N missing shared libraries"
 fi
 
 echo "== python deps =="
