@@ -73,7 +73,7 @@ export const CaptionsOverlay: React.FC = () => {
   const pop = interpolate(age, [0, 2, 5], [0.9, 1.05, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const fade = interpolate(frame, [active.b - 2, active.b], [1, 0.85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-  const size = width * (active.tokens.join(" ").length > 10 ? 0.088 : 0.098);
+  const size = width * (active.tokens.join(" ").length > 10 ? 0.062 : 0.069);
 
   return (
     <AbsoluteFill
@@ -81,7 +81,7 @@ export const CaptionsOverlay: React.FC = () => {
         pointerEvents: "none",
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: width * 0.40,
+        paddingBottom: width * 0.48,
         paddingLeft: width * 0.07,
         paddingRight: width * 0.07,
       }}
@@ -106,7 +106,7 @@ export const CaptionsOverlay: React.FC = () => {
             key={`${active.a}_${i}`}
             style={{
               color: "#ffffff",
-              WebkitTextStroke: `${Math.round(width * 0.0115)}px #000`,
+              WebkitTextStroke: `${Math.round(width * 0.006)}px #000`,
               paintOrder: "stroke fill",
               textShadow: `0 ${Math.round(width * 0.006)}px 0 #000, 0 ${Math.round(width * 0.014)}px ${Math.round(
                 width * 0.03
