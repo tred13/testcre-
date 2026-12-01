@@ -103,7 +103,9 @@ const actArms = (a: ActName, u: number, t: number): Arms => {
     case "wave":
       return { armR: "wave", armK: beat };
     case "shrug":
-      return { armL: "shrug", armR: "shrug", armK: 1 };
+      // Held at armK 1 the shrug is a still frame; the arms now rise through the
+      // shot so the pose has a beat of its own.
+      return { armL: "shrug", armR: "shrug", armK: 0.15 + 0.85 * beat };
     case "think":
       return { armR: "think", armK: 1, armL: "hip" };
     case "read":
@@ -112,7 +114,7 @@ const actArms = (a: ActName, u: number, t: number): Arms => {
     case "cheer":
       return { armL: "raise", armR: "raise", armK: beat };
     case "slump":
-      return { armL: "hang", armR: "hang" };
+      return { armL: "hang", armR: "hang", armK: 0.82 + 0.18 * Math.sin(u * Math.PI) };
     case "walk":
       return { armK: 0 };
     case "run":

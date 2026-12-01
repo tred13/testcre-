@@ -131,15 +131,21 @@ export const camAt = (f: number): CamSpec => {
       break;
     }
     case "dutch": {
-      pos = add(target(0.36, 0.85, 4.6), [0, 0.05 * creep, -1.0 * creep]);
+      // The desert is a flat wall of sand, so a metre of push barely registers:
+      // measured 1.12 mean frame delta against the reference's 5.25. The push is
+      // doubled, the camera slides sideways and the roll sweeps through the shot.
+      pos = add(target(0.36, 0.85, 4.6), [0.55 * creep, 0.05 * creep, -2.2 * creep]);
       look = target(0, 1.02, 0);
       fov = 39;
-      roll = -0.075 + 0.004 * wob(sec * 0.5, s.variant);
+      roll = -0.075 - 0.035 * creep + 0.004 * wob(sec * 0.5, s.variant);
       cInf = 5;
       break;
     }
     case "closeup": {
-      pos = add(target(0.3, 1.55, 2.55), [0.04 * Math.sin(sec * 0.6), -0.02 * creep, -0.14 * creep]);
+      // A closeup that only drifts 14 cm reads as a still photograph. Measured on
+      // the rendered film: 1.17 mean frame delta against the reference's 5.25.
+      // The push is now half a metre with a slow lateral slide.
+      pos = add(target(0.3, 1.55, 2.55), [0.22 * creep + 0.02 * Math.sin(sec * 0.6), -0.03 * creep, -0.95 * creep]);
       look = target(0, 1.42, 0);
       fov = 29;
       cInf = 2;
@@ -165,8 +171,8 @@ export const camAt = (f: number): CamSpec => {
     default: {
       // THE house shot: camera at knee height on the track centre-line, wide lens,
       // pushing in so the rails converge into the character's silhouette.
-      pos = add(target(0.26, 0.95, 4.85), [0.12 * creep, 0.06 * creep, -1.15 * creep]);
-      look = target(0, 1.08 + 0.03 * creep, 0);
+      pos = add(target(0.26, 0.95, 4.85), [0.22 * creep, 0.10 * creep, -1.75 * creep]);
+      look = target(0, 1.08 + 0.05 * creep, 0);
       fov = 41;
       cInf = 4.2;
       break;
