@@ -562,6 +562,19 @@ if (targetSec > 0 && shots.length) {
   }
 }
 
+/* a floor, for when the voice did not speak the whole script: TTS that fails partway
+   leaves a few seconds of words, and the film then comes out that short with no hint
+   why. Hold the last shot open to MIN_SEC and say so instead of shipping 3 s. */
+const MIN_SEC = Number(process.env.MIN_SEC ?? 20);
+if (shots.length && !(targetSec > 0)) {
+  const narrSec = shots[shots.length - 1].b / fps;
+  if (narrSec < MIN_SEC) {
+    W(`narration is only ${narrSec.toFixed(2)}s, under the ${MIN_SEC}s floor`);
+    W(`holding the last shot open to ${MIN_SEC}s — check that the voice spoke every line`);
+    shots[shots.length - 1].b = Math.round(MIN_SEC * fps);
+  }
+}
+
 const totalFrames = shots[shots.length - 1].b;
 const musicMood = String(plan.music?.mood ?? plan.mood ?? "curious").toLowerCase();
 const bpm = clamp(Number(plan.music?.bpm) || (musicMood.includes("tense") ? 128 : 112), 70, 160);
