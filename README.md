@@ -30,6 +30,12 @@ python scripts/build.py --quality fast --scale 0.5 --skip-voice
 python scripts/build.py --stills 30,480     # two frames, no render
 ```
 
+`index.html` is a static contact sheet of everything `compile-plan.mjs` produced:
+serve the repo (`python3 -m http.server 3000`) and open `http://127.0.0.1:3000/` — it
+reads `public/story.json` and plays `out/short.mp4` when it exists. `npm run dev`
+opens the live Remotion studio instead, which needs the browser and a machine with a GPU
+or the CPU fallback.
+
 ## Colab
 
 Open `colab/testcr_render.ipynb`, pick a GPU runtime, run the cells. It clones the

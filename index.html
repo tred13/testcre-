@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>testcr — لوحة اللقطات</title>
+    <style>
+      :root {
+        --ink: #14100c;
+        --paper: #f6e0bb;
+        --line: #c9a97a;
+        --accent: #8a3b12;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        padding: 20px 16px 48px;
+      }
+      header { max-width: 900px; margin: 0 auto 20px; }
+      h1 { font-size: 22px; margin: 0 0 6px; }
+      .meta { font-size: 13px; color: var(--accent); margin: 0; }
+      video {
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin: 16px auto 0;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: #000;
+      }
+      main { max-width: 900px; margin: 0 auto; }
+      .grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+      article {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: #fffaf0;
+        overflow-wrap: anywhere;
+      }
+      .head { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+      .no { font-weight: 700; color: var(--accent); }
+      .time { font-size: 12px; color: #6b5a44; font-variant-numeric: tabular-nums; }
+      .tags { font-size: 12px; color: #6b5a44; margin: 2px 0 6px; }
+      .cap { margin: 0; font-size: 14px; }
+      .empty { color: #6b5a44; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="title">لوحة اللقطات</h1>
+      <p class="meta" id="meta">جارٍ التحميل…</p>
+      <video id="film" controls preload="metadata" hidden src="out/short.mp4"></video>
+    </header>
+    <main>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="fallback" hidden>
+        لم يُعثر على <code>public/story.json</code> — شغّل <code>node scripts/compile-plan.mjs</code> أولًا.
+      </p>
+    </main>
+    <script>
+      const fmt = (f, fps) => {
+        const s = f / fps;
+        const m = Math.floor(s / 60);
+        return m + ":" + (s - m * 60).toFixed(1).padStart(4, "0");
+      };
+      fetch("public/story.json")
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+        .then((story) => {
+          document.title = story.title + " — لوحة اللقطات";
+          document.getElementById("title").textContent = story.title;
+          document.getElementById("meta").textContent =
+            story.shots.length + " لقطة · " + story.durationSec.toFixed(1) + " ثانية · " +
+            story.width + "×" + story.height + " · " + story.fps + " إطار/ثانية";
+          const film = document.getElementById("film");
+          film.addEventListener("loadedmetadata", () => { film.hidden = false; });
+          film.load();
+          const grid = document.getElementById("grid");
+          for (const shot of story.shots) {
+            const cast = shot.cast.map((c) => c.id + ":" + c.act).join("، ");
+            const card = document.createElement("article");
+            card.innerHTML =
+              '<div class="head"><span class="no">لقطة ' + shot.id + "</span>" +
+              '<span class="time">' + fmt(shot.a, story.fps) + " – " + fmt(shot.b, story.fps) + "</span></div>" +
+              '<p class="tags">' + shot.camera + " · " + shot.set + " · " + shot.light.light + " · " + cast + "</p>" +
+              '<p class="cap"></p>';
+            card.querySelector(".cap").textContent = shot.caption;
+            grid.append(card);
+          }
+        })
+        .catch(() => {
+          document.getElementById("meta").textContent = "لا بيانات";
+          document.getElementById("fallback").hidden = false;
+        });
+    </script>
+  </body>
+</html>
