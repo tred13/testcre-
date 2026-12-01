@@ -80,8 +80,22 @@ if [ -x "$CFT" ]; then
 fi
 
 echo "== python deps =="
-python3 -m pip install -q --upgrade pip
-python3 -m pip install -q numpy scipy
+# pip 25 audits imports and raises BlockedImportError when a module is imported
+# after an install has started in the same process:
+#   "Blocked import of 'importlib.metadata._adapters' after pip install started.
+#    Hook authors must import required modules before installation starts."
+# That aborted the voice install on Colab. pip's own remedy is to import what the
+# install will touch first, so pipq does that and then runs pip in this process.
+pipq() {
+  python3 - "$@" <<'PY'
+import sys
+import importlib.metadata, importlib.metadata._adapters  # noqa: F401  (pip blocks these later)
+from pip._internal.cli.main import main
+raise SystemExit(main(sys.argv[1:]))
+PY
+}
+pipq install -q --upgrade pip
+pipq install -q numpy scipy
 
 if [ "$WITH_TTS" = "1" ]; then
   echo "== chatterbox tts (torch ~2.5 GB on first run) =="
@@ -131,13 +145,16 @@ PY
   # which breaks opencv/thinc — or builds an old numpy from source and fails
   # (resemble-ai/chatterbox#405). Colab's numpy and torch stay; only the
   # packages chatterbox imports are added.
-  python3 -m pip install -q --no-deps chatterbox-tts
-  python3 -m pip install -q "librosa==0.11.0" s3tokenizer "diffusers==0.29.0" \
+  if ! pipq install -q --no-deps chatterbox-tts; then
+    echo "  chatterbox-tts install failed; the voice stage falls back to the"
+    echo "  bundled public/audio/voice.wav and the picture still renders"
+  fi
+  pipq install -q "librosa==0.11.0" s3tokenizer "diffusers==0.29.0" \
     "resemble-perth>=1.0.0" "conformer==0.3.2" "safetensors==0.5.3" \
     "pykakasi==2.3.0" pyloudnorm omegaconf "transformers>=4.46,<6" || true
   # Last resort: the plain install, pins and all, only if the above left nothing.
   if ! python3 -c "from chatterbox.tts import ChatterboxTTS" 2>/dev/null; then
-    python3 -m pip install -q chatterbox-tts || true
+    pipq install -q chatterbox-tts || true
   fi
 
   echo "== voice stage check =="
