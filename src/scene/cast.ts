@@ -27,7 +27,7 @@ const INK = "#241726";
 export const OUTFITS: Record<string, Outfit> = {
   railman: {
     jacket: "#1f7a72", pants: "#243044", boots: INK, hat: "flatcap", cap: "#2f5f86", stripes: "#eef4f8",
-    overalls: "#1f7a72", collar: "#eef4f8", skin: SKIN, moustache: undefined, hair: "#4a2f20",
+    overalls: "#1f7a72", collar: "#eef4f8", skin: SKIN, moustache: undefined,
   },
   worker: {
     jacket: "#a95f2b", pants: "#3a3f4a", boots: INK, hat: "flatcap", cap: "#6b4a2f", overalls: "#8a4d24",
