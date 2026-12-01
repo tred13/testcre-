@@ -24,3 +24,8 @@
 ## الرفع
 
 - مساحة العمل قد تخلو من بيانات اعتماد GitHub؛ عندها يُبقى العمل commit محلي ويُنقل إلى `main` من زر Push to GitHub في المحادثة.
+
+## المدقق والمعاينة
+
+- `scripts/validate_plan.py` مكتوب لعقد مشروع `ricks-clips-animation v2` لا لعقد هذا القالب: يطلب `actors[]` بـ`pos`/`poseTransitions` و`camStart`/`camEnd`/`fov`/`landFrames`/`punchWords` لكل لقطة و`props[]` بأبعاد AABB و`voice.model == "s2-pro"`. القالب هنا لا يكتب أيًّا منها عن قصد: `compile-plan.mjs` يستنبط المواقع، و`src/scene/story.ts` يستنبط الكاميرا، والصوت chatterbox. لذلك 16 فحصًا من 40 تبقى FAIL مهما جمّلنا الخطة، وإصلاحها الحقيقي ترحيل المخطط لا كتابة أرقام.
+- صفحة Remotion Studio لا تستقر أبدًا (المشغّل يعيد الرسم كل إطار)، فخطوة نقر Playwright على أي عنصر داخلها تنتهي بـ`waiting for element to be visible, enabled and stable` بعد 7 ثوان. `goto` وحده ينجح ويعطي الحكم الصحيح: لا فيض أفقي، التركيب `MainShort` يُدرج، لا نص مقتطع ولا تداخل.
