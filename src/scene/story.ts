@@ -173,7 +173,7 @@ export const camAt = (f: number): CamSpec => {
       // pushing in so the rails converge into the character's silhouette.
       pos = add(target(0.26, 0.95, 4.85), [1.05 * creep, 0.10 * creep, -3.3 * creep]);
       look = target(0, 1.08 + 0.05 * creep, 0);
-      fov = 41;
+      fov = 44 - 6 * creep;
       roll = s.roll + 0.07 * (creep - 0.5);
       cInf = 0.4;
       break;
