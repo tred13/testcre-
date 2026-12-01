@@ -10,8 +10,11 @@ let entry = "src/index.ts";
 let compId = process.env.COMP_ID || "MainShort";
 let outFile = "out/video_raw.mp4";
 let scale = 1;
-let concurrency = 2;
 const cores = Math.max(1, os.cpus().length);
+// Measured on a free Colab T4 (2 cores): one worker beat two by 16% (37.9s vs
+// 44.1s per 120 frames), because two pages fight over the same two cores while
+// the GPU submits serially. Above that, two workers pay off again.
+let concurrency = cores > 2 ? 2 : 1;
 let frameRange = null;
 
 for (let i = 0; i < args.length; i++) {

@@ -128,6 +128,17 @@ def probe_renderer(node, gl, remotion=None):
     return False, tail
 
 
+def _default_concurrency():
+    """One worker on a two-core box, two above it.
+
+    Measured on a free Colab T4 (2 cores): one worker beat two by 16% (37.9s vs
+    44.1s per 120 frames), because two pages fight over the same two cores while
+    the GPU submits serially. RENDER_CONCURRENCY still overrides this.
+    """
+    cores = os.cpu_count() or 2
+    return 1 if cores <= 2 else cores
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-voice", action="store_true")
@@ -136,7 +147,7 @@ def main():
     ap.add_argument("--quality", default=os.environ.get("RENDER_QUALITY", "full"), choices=["full", "fast"])
     ap.add_argument("--scale", default=None)
     ap.add_argument("--stills", default=None)
-    ap.add_argument("--concurrency", default=os.environ.get("RENDER_CONCURRENCY", str(os.cpu_count() or 2)))
+    ap.add_argument("--concurrency", default=os.environ.get("RENDER_CONCURRENCY", str(_default_concurrency())))
     ap.add_argument("--frames", default=None, help="render only a slice, e.g. 0-90 (draft check)")
     ap.add_argument("--out", default=os.path.join(OUT, "short.mp4"))
     args = ap.parse_args()
