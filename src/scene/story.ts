@@ -109,7 +109,7 @@ export const camAt = (f: number): CamSpec => {
       break;
     }
     case "orbit": {
-      const ang = (-0.34 + 0.68 * smoother(u)) * (s.variant % 2 ? 1 : -1);
+      const ang = (-0.34 + 1.25 * smoother(u)) * (s.variant % 2 ? 1 : -1);
       const radius = 3.05;
       pos = [
         p[0] + Math.sin(ang) * radius,
@@ -171,9 +171,10 @@ export const camAt = (f: number): CamSpec => {
     default: {
       // THE house shot: camera at knee height on the track centre-line, wide lens,
       // pushing in so the rails converge into the character's silhouette.
-      pos = add(target(0.26, 0.95, 4.85), [0.22 * creep, 0.10 * creep, -1.75 * creep]);
+      pos = add(target(0.26, 0.95, 4.85), [1.05 * creep, 0.10 * creep, -3.3 * creep]);
       look = target(0, 1.08 + 0.05 * creep, 0);
       fov = 41;
+      roll = s.roll + 0.07 * (creep - 0.5);
       cInf = 0.4;
       break;
     }
