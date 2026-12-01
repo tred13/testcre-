@@ -1045,7 +1045,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 
   const drawArm = (a: Arm) => {
     p.band(curve(a.pts[0], a.pts[1], a.pts[2]), armCol, 11 * u, 2.8 * u, "round");
-    const hr = a.hand ?? 9 * u;
+    const hr = Math.max(a.hand ?? 0, 12 * u);
     p.ell(a.pts[2][0], a.pts[2][1], hr, hr, skin, 2.4 * u);
   };
   if (rifle) {
@@ -1425,7 +1425,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
   p.band(curve(near[0], near[1], near[2]), armCol, 11 * u, 2.8 * u, "round");
-  p.ell(near[2][0], near[2][1], 9 * u, 9 * u, skin, 2.4 * u);
+  p.ell(near[2][0], near[2][1], 12 * u, 12 * u, skin, 2.4 * u);
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
