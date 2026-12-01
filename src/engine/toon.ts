@@ -867,7 +867,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 4.5 * u;
   const legCol = xray ? "#3694cc" : mix(o.pants, INK, 0.55), armCol = xray ? "#3694cc" : mix(jacketCol, INK, 0.52), footCol = xray ? "#3694cc" : o.boots;
-  const legW = 5.2 * u, footW = 6.2 * u;
+  const legW = 9 * u, footW = 10.5 * u;
 
   // Apply volume-conserving elastic squash/stretch & organic rubber-hose spine curvature globally on Pen!
   const syAll = clamp(squash, 0.78, 1.18);
@@ -1043,7 +1043,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false, hand: 4.8 * u });
   }
 
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 4.6 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.hand ?? 4.4 * u); };
+  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 7.4 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], a.hand ?? 7 * u); };
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");
@@ -1420,7 +1420,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([B0, B1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
-  p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
+  p.stroke(curve(near[0], near[1], near[2]), 8.8 * u, armCol); p.dot(near[2][0], near[2][1], 9 * u);
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
