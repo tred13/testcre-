@@ -1044,7 +1044,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
 
   const drawArm = (a: Arm) => {
-    p.band(curve(a.pts[0], a.pts[1], a.pts[2]), armCol, 11 * u, 2.8 * u, "round");
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), legW, armCol);
     const hr = Math.max(a.hand ?? 0, 12 * u);
     p.ell(a.pts[2][0], a.pts[2][1], hr, hr, skin, 2.4 * u);
   };
@@ -1412,7 +1412,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
-  if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
+  if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.8 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
@@ -1424,7 +1424,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([B0, B1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
-  p.band(curve(near[0], near[1], near[2]), armCol, 11 * u, 2.8 * u, "round");
+  p.stroke(curve(near[0], near[1], near[2]), 5.8 * u, armCol);
   p.ell(near[2][0], near[2][1], 12 * u, 12 * u, skin, 2.4 * u);
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
